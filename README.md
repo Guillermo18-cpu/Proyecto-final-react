@@ -6,7 +6,7 @@ Aplicación web académica para presentar un perfil profesional, consultar proye
 
 **Autores:** Juan Guillermo Sánchez y Samuel Beltrán Dávila.
 
-**Estado:** en desarrollo — avance local de las tres vistas de Juan; publicación y verificación de los cambios en `guillermo`, integración de IA y revisión conjunta pendientes.
+**Estado:** en desarrollo — vistas de Presentación, Stack tecnológico y Contacto publicadas en `main`; vistas de Proyectos y Propuesta de valor, integración de IA y revisión conjunta pendientes.
 
 ## Contenido
 
@@ -60,13 +60,7 @@ npm install
 npm run dev
 ```
 
-Abrir la URL indicada por Vite, normalmente `http://localhost:5173/`. Para consultar el avance de Juan antes de la integración, si la rama está publicada:
-
-```bash
-git switch guillermo
-npm install
-npm run dev
-```
+Abrir la URL indicada por Vite, normalmente `http://localhost:5173/`. La rama `main` contiene la versión integrada; las ramas `guillermo` y `samuel` contienen el trabajo de cada integrante antes de integrarse.
 
 ### Scripts
 
@@ -83,21 +77,22 @@ La interfaz actual no necesita una API key para iniciar. La configuración de IA
 
 La aplicación separa las vistas, los componentes reutilizables, los recursos visuales y los datos. `App.jsx` administra la vista activa mediante `useState` y renderizado condicional; `Navbar` y `Footer` son componentes compartidos.
 
-### Estructura del avance local de Juan
-
-El siguiente árbol describe los archivos desarrollados localmente. Su disponibilidad en GitHub debe comprobarse después de publicar los cambios en `guillermo`.
+### Estructura actual del repositorio
 
 ```text
 Proyecto-final-react/
+├── docs/
+│   ├── maquetacion.md
+│   └── maquetacion/          # imágenes de las 5 vistas
 ├── public/
 │   ├── datos/
 │   │   ├── tecnologias.json
 │   │   ├── herramientasIA.json
 │   │   └── experiencias.json
 │   └── imagenes/
-│       ├── react.svg
-│       ├── javascript.svg
-│       └── sql.svg
+│       ├── react-original.svg
+│       ├── javascript-original.svg
+│       └── microsoftsqlserver-original.svg
 ├── src/
 │   ├── assets/
 │   │   └── perfil.jpg
@@ -120,6 +115,9 @@ Proyecto-final-react/
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+├── index.html
+├── vite.config.js
+├── eslint.config.js
 ├── package.json
 └── README.md
 ```
@@ -156,6 +154,16 @@ flowchart TD
 
 Punto de entrada del portafolio. Incluye banner con imagen y descripción del perfil, biografía con tres elementos, dos enlaces sociales, navbar y footer. Los botones **Ver proyectos** y **Contáctame** cambian la vista mediante la función recibida por props.
 
+**Requerimientos:**
+
+- Título de la página y header (logo o nombre opcional).
+- Navbar para acceder a las demás secciones.
+- Banner de presentación con imagen representativa y descripción del perfil.
+- Dos botones de call to action: ver proyectos y contacto.
+- Biografía con mínimo 3 elementos.
+- Mínimo 2 redes sociales.
+- Footer con información de resumen.
+
 | Componente | Responsabilidad |
 | --- | --- |
 | `Presentacion` | Agrupa las secciones de inicio. |
@@ -169,8 +177,11 @@ Pendiente: confirmar el enlace personal de LinkedIn y el contenido definitivo de
 
 ### 2. Proyectos
 
-Módulo a cargo de Samuel. Su alcance funcional se define según el enunciado:
+Módulo a cargo de Samuel.
 
+**Requerimientos:**
+
+- Título de la página.
 - Mostrar inicialmente diez proyectos y permitir navegar entre páginas de diez elementos.
 - Representar cada proyecto en una tarjeta con cinco atributos obligatorios.
 - Abrir un sidebar con los ocho atributos del proyecto seleccionado.
@@ -182,6 +193,13 @@ Flujo previsto: cargar proyectos → aplicar filtros → paginar resultados → 
 ### 3. Stack tecnológico y estudios
 
 Presenta tecnologías con imágenes y descripciones, herramientas de IA y tres experiencias laborales en una línea de tiempo.
+
+**Requerimientos:**
+
+- Título de la página.
+- Sección del stack implementado: mínimo 3 tarjetas con imagen y descripción.
+- Mínimo 2 herramientas de IA utilizadas.
+- Timeline con mínimo 3 experiencias laborales.
 
 `StackTecnologico` carga los tres archivos JSON mediante `fetch` dentro de `useEffect`. Una función `cargarDatos` comprueba la respuesta HTTP y la convierte a datos JavaScript. `Promise.all` reúne las tres peticiones; los resultados se almacenan con `useState` y se distribuyen mediante props. Durante la carga se muestra un aviso; si falla una petición se muestra un error general.
 
@@ -207,6 +225,19 @@ El contenido inicial incluye React, JavaScript y SQL, y las herramientas ChatGPT
 
 `Contacto.jsx` reúne dos componentes independientes en una sola vista.
 
+**Requerimientos:**
+
+- Título de la página.
+- Conexión vía API con un modelo de inteligencia artificial.
+- Componente para enviar mensajes y recibir respuestas del modelo.
+- Almacenar el historial de la conversación.
+- Formulario de contacto con nombre, apellidos, correo, teléfono y área de texto para la descripción del proyecto.
+- Nombre y apellidos: solo letras, máximo 20 caracteres.
+- Correo: solo correos válidos.
+- Teléfono: solo números.
+- Todos los campos son obligatorios.
+- Botón para enviar la información y mensaje de confirmación.
+
 #### Formulario de contacto
 
 `FormularioContacto` administra los campos mediante un objeto de estado, captura los cambios con `onChange` y valida los datos al ejecutar `onSubmit`. Se utilizan expresiones regulares, `trim()` y mensajes de error por campo.
@@ -230,6 +261,14 @@ El historial actual permanece mientras el componente está montado; se pierde al
 ### 5. Propuesta de valor
 
 Módulo a cargo de Samuel. El diseño previsto incluye una sección principal con carrusel, una segunda sección de contenido profesional y el footer compartido. El contenido y funcionamiento definitivo se documentarán tras revisar su implementación.
+
+**Requerimientos:**
+
+- Título de la página.
+- Contenido abierto a la creatividad, enfocado en lo que aporta valor a la profesión.
+- Sección principal con carrusel de información.
+- Sección secundaria abierta.
+- Footer.
 
 ## Diseño y navegación
 
@@ -348,7 +387,7 @@ Flujo recomendado: revisar requisitos → definir componentes y datos → implem
 - [x] Implementación inicial de stack tecnológico y estudios.
 - [x] Formulario con validaciones y confirmación local.
 - [x] Interfaz de chat e historial temporal.
-- [ ] Publicar y verificar las tres vistas y los JSON en `guillermo`.
+- [x] Publicar las tres vistas de Juan y los JSON en `main`.
 - [ ] Ajustar colores, tipografías y estructura JSX a la maquetación aprobada.
 - [ ] Personalizar experiencias y comprobar enlaces sociales.
 - [ ] Revisar e integrar proyectos y propuesta de valor de Samuel.

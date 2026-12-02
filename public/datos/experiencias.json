@@ -2,23 +2,23 @@
 [
   {
     "id": 1,
-    "empresa": "Nombre de la empresa",
-    "cargo": "Cargo desempeñado",
-    "periodo": "2025 - 2026",
-    "descripcion": "Descripción de las funciones y responsabilidades realizadas."
+    "empresa": "Positivo S+",
+    "cargo": "Aprendiz de Desarrollo de Software",
+    "periodo": "2026",
+    "descripcion": "Desarrollo de funcionalidades frontend y backend, elaboración de consultas SQL, procedimientos almacenados y scripts. Uso de herramientas de control de versiones, trabajo colaborativo, corrección de errores, mantenimiento y optimización de funcionalidades. Creación, consumo e integración de APIs REST."
   },
   {
     "id": 2,
-    "empresa": "Nombre de la empresa",
-    "cargo": "Cargo desempeñado",
-    "periodo": "2024 - 2025",
-    "descripcion": "Descripción de las funciones y responsabilidades realizadas."
+    "empresa": "Postres María José",
+    "cargo": "Vendedor",
+    "periodo": "2025",
+    "descripcion": "Atención personalizada al cliente, preparación de productos de acuerdo con las solicitudes recibidas y gestión de pedidos."
   },
   {
     "id": 3,
-    "empresa": "Nombre de la empresa",
-    "cargo": "Cargo desempeñado",
-    "periodo": "2023 - 2024",
-    "descripcion": "Descripción de las funciones y responsabilidades realizadas."
+    "empresa": "Payless ShoeSource",
+    "cargo": "Auxiliar de Ventas - Temporada Decembrina",
+    "periodo": "2024",
+    "descripcion": "Asesoría personalizada a clientes en la selección de calzado, recepción de mercancía y manejo de caja durante la temporada decembrina."
   }
 ]

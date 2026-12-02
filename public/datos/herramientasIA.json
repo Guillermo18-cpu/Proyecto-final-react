@@ -3,13 +3,19 @@
   {
     "id": 1,
     "nombre": "ChatGPT",
-    "descripcion": "Herramienta de inteligencia artificial utilizada como apoyo en el aprendizaje, análisis y desarrollo de código.",
+    "descripcion": "Asistente de inteligencia artificial utilizado como apoyo en el aprendizaje, análisis de código, resolución de problemas y documentación técnica.",
     "enlace": "https://chatgpt.com/"
   },
   {
     "id": 2,
-    "nombre": "GitHub Copilot",
-    "descripcion": "Asistente de programación que proporciona sugerencias de código y facilita el desarrollo de software.",
-    "enlace": "https://github.com/features/copilot"
+    "nombre": "Claude",
+    "descripcion": "Herramienta de inteligencia artificial utilizada como apoyo en el análisis de información, comprensión de código y actividades de desarrollo de software.",
+    "enlace": "https://claude.ai/"
+  },
+  {
+    "id": 3,
+    "nombre": "Gemini",
+    "descripcion": "Herramienta de inteligencia artificial de Google utilizada para consultas, aprendizaje y conexión mediante API con aplicaciones web.",
+    "enlace": "https://gemini.google.com/"
   }
 ]

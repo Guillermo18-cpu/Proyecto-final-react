@@ -1,31 +1,34 @@
 
 const RedesSociales = () => {
+
   const redes = [
     {
       id: 1,
       nombre: 'GitHub',
-      enlace: 'https://github.com/Guillermo18-cpu',
-      clase: 'github'
+      clase: 'github',
+      enlace: 'https://github.com/Guillermo18-cpu'
     },
     {
       id: 2,
       nombre: 'LinkedIn',
-      enlace: 'https://www.linkedin.com/',
-      clase: 'linkedin'
+      clase: 'linkedin',
+      enlace: 'https://www.linkedin.com/in/juan-guillermo-sanchez-356a9b42b'
     }
   ]
 
   return (
     <section className="redes-sociales">
-      <h2>Conectemos</h2>
+
+      <h2>Mis redes sociales</h2>
 
       <p>
-        Conoce mis proyectos y mi trayectoria profesional
-        a través de mis redes sociales.
+        Conoce mis proyectos y conecta conmigo
+        a través de mis perfiles profesionales.
       </p>
 
       <div className="redes-enlaces">
-        {redes.map((red) => (
+
+        {redes.map(red => (
           <a
             key={red.id}
             href={red.enlace}
@@ -36,7 +39,9 @@ const RedesSociales = () => {
             {red.nombre}
           </a>
         ))}
+
       </div>
+
     </section>
   )
 }

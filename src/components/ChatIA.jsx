@@ -1,21 +1,28 @@
 
-import { useState } from 'react'
+import { useState, useContext } from 'react'
+import {
+  ContextoChat,
+  mensajeInicial
+} from '../context/ContextoChat'
 
 const ChatIA = () => {
-  const mensajeInicial = {
-    id: 1,
-    rol: 'asistente',
-    contenido:
-      '¡Hola! Soy el asistente virtual de este portafolio. ¿En qué puedo ayudarte?'
-  }
 
-  const [mensajes, setMensajes] = useState([mensajeInicial])
+  const {
+    mensajes,
+    setMensajes,
+    cargando,
+    setCargando,
+    error,
+    setError
+  } = useContext(ContextoChat)
+
   const [mensaje, setMensaje] = useState('')
 
   const enviarMensaje = (evento) => {
+
     evento.preventDefault()
 
-    if (!mensaje.trim()) {
+    if (mensaje.trim() === '' || cargando) {
       return
     }
 
@@ -25,84 +32,151 @@ const ChatIA = () => {
       contenido: mensaje.trim()
     }
 
-    setMensajes((mensajesAnteriores) => [
-      ...mensajesAnteriores,
-      nuevoMensaje
-    ])
+    const historial = [...mensajes, nuevoMensaje]
 
+    setMensajes(historial)
     setMensaje('')
+    setCargando(true)
+    setError('')
+
+    fetch('/api/chat', {
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify({
+        mensajes: historial.slice(-6)
+      })
+    })
+
+      .then(respuesta => {
+
+        return respuesta.json().then(datos => {
+
+          if (!respuesta.ok) {
+            throw new Error(
+              datos.error || 'Error de conexión'
+            )
+          }
+
+          return datos
+        })
+      })
+
+      .then(datos => {
+
+        const respuestaIA = {
+          id: Date.now(),
+          rol: 'asistente',
+          contenido: datos.respuesta
+        }
+
+        setMensajes(anteriores => [
+          ...anteriores,
+          respuestaIA
+        ])
+      })
+
+      .catch(error => {
+        setError(error.message)
+      })
+
+      .finally(() => {
+        setCargando(false)
+      })
   }
 
   const limpiarConversacion = () => {
     setMensajes([mensajeInicial])
     setMensaje('')
+    setError('')
   }
 
   return (
     <section className="chat-contenedor">
 
       <div className="chat-encabezado">
-        <div>
-          <h2>Asistente virtual</h2>
 
-          <span className="chat-estado">
-            Pendiente de conexión con IA
-          </span>
-        </div>
+        <h2>Asistente virtual</h2>
+
+        <span className="chat-estado">
+          {cargando
+            ? 'Generando respuesta...'
+            : 'Asistente con Gemini'}
+        </span>
 
         <button
           type="button"
           className="chat-limpiar"
           onClick={limpiarConversacion}
+          disabled={cargando}
         >
-          Limpiar chat
+          Limpiar
         </button>
+
       </div>
 
       <div className="chat-mensajes">
-        {mensajes.map((elemento) => (
-          <div
-            key={elemento.id}
-            className={`chat-mensaje ${elemento.rol}`}
+
+        {mensajes.map(item => (
+          <article
+            key={item.id}
+            className={`chat-mensaje ${item.rol}`}
           >
+
             <span className="chat-autor">
-              {elemento.rol === 'usuario'
+              {item.rol === 'usuario'
                 ? 'Tú'
                 : 'Asistente'}
             </span>
 
-            <p>{elemento.contenido}</p>
-          </div>
+            <p>{item.contenido}</p>
+
+          </article>
         ))}
+
+        {cargando && (
+          <p role="status">
+            El asistente está escribiendo...
+          </p>
+        )}
+
+        {error && (
+          <p className="campo-error" role="alert">
+            {error}
+          </p>
+        )}
+
       </div>
 
       <form
         className="chat-formulario"
         onSubmit={enviarMensaje}
       >
+
         <input
           type="text"
           value={mensaje}
-          onChange={(evento) =>
-            setMensaje(evento.target.value)
-          }
-          placeholder="Escribe un mensaje..."
-          aria-label="Mensaje para el asistente"
+          onChange={evento => setMensaje(evento.target.value)}
+          placeholder="Escribe tu pregunta..."
           maxLength={500}
+          disabled={cargando}
         />
 
         <button
           type="submit"
           className="boton-primario"
-          disabled={!mensaje.trim()}
+          disabled={cargando || mensaje.trim() === ''}
         >
-          Enviar
+          {cargando ? 'Enviando...' : 'Enviar'}
         </button>
+
       </form>
 
       <p className="chat-aviso">
-        La conexión con inteligencia artificial
-        estará disponible próximamente.
+        Asistente virtual impulsado por Google Gemini.
       </p>
 
     </section>

@@ -4,21 +4,21 @@
     "id": 1,
     "nombre": "React",
     "categoria": "Frontend",
-    "descripcion": "Desarrollo de interfaces web mediante componentes reutilizables.",
+    "descripcion": "Desarrollo de interfaces web mediante componentes reutilizables, manejo de estados, props e integración con servicios.",
     "imagen": "/imagenes/react-original.svg"
   },
   {
     "id": 2,
     "nombre": "JavaScript",
-    "categoria": "Programación",
-    "descripcion": "Desarrollo de funcionalidades e interactividad en aplicaciones web.",
+    "categoria": "Lenguaje de programación",
+    "descripcion": "Implementación de funcionalidades, manejo de eventos, validaciones, procesos asíncronos y consumo de APIs REST.",
     "imagen": "/imagenes/javascript-original.svg"
   },
   {
     "id": 3,
     "nombre": "SQL",
     "categoria": "Bases de datos",
-    "descripcion": "Gestión, consulta y almacenamiento de información en bases de datos relacionales.",
+    "descripcion": "Elaboración de consultas, procedimientos almacenados, scripts y gestión de información en bases de datos relacionales.",
     "imagen": "/imagenes/microsoftsqlserver-original.svg"
   }
 ]

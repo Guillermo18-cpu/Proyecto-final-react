@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "titulo": "Tienda en línea",
+    "descripcion": "Catálogo de productos con carrito de compras y resumen del pedido.",
+    "categoria": "Web",
+    "anio": 2025,
+    "tecnologias": [
+      "React",
+      "CSS"
+    ],
+    "estado": "Terminado",
+    "cliente": "Emprendimiento local",
+    "repositorio": "https://github.com/sbd2006/tienda-en-linea"
+  },
+  {
+    "id": 2,
+    "titulo": "Dashboard de ventas",
+    "descripcion": "Panel con gráficas de ventas mensuales y productos más vendidos.",
+    "categoria": "Datos",
+    "anio": 2024,
+    "tecnologias": [
+      "Python",
+      "SQL"
+    ],
+    "estado": "Terminado",
+    "cliente": "Tienda de ropa",
+    "repositorio": "https://github.com/sbd2006/dashboard-ventas"
+  },
+  {
+    "id": 3,
+    "titulo": "Chatbot de soporte",
+    "descripcion": "Asistente que responde preguntas frecuentes usando un modelo de IA.",
+    "categoria": "IA",
+    "anio": 2026,
+    "tecnologias": [
+      "Gemini",
+      "JavaScript"
+    ],
+    "estado": "Terminado",
+    "cliente": "Proyecto académico",
+    "repositorio": "https://github.com/sbd2006/chatbot-soporte"
+  },
+  {
+    "id": 4,
+    "titulo": "App de tareas",
+    "descripcion": "Aplicación para crear, completar y organizar tareas del día.",
+    "categoria": "Móvil",
+    "anio": 2023,
+    "tecnologias": [
+      "React Native",
+      "Firebase"
+    ],
+    "estado": "Terminado",
+    "cliente": "Proyecto personal",
+    "repositorio": "https://github.com/sbd2006/app-tareas"
+  },
+  {
+    "id": 5,
+    "titulo": "Bot de facturas",
+    "descripcion": "Flujo que lee facturas del correo y las registra en una hoja de cálculo.",
+    "categoria": "Automatización",
+    "anio": 2025,
+    "tecnologias": [
+      "n8n",
+      "API REST"
+    ],
+    "estado": "En progreso",
+    "cliente": "Oficina contable",
+    "repositorio": "https://github.com/sbd2006/bot-facturas"
+  },
+  {
+    "id": 6,
+    "titulo": "Landing de evento",
+    "descripcion": "Página de una sola vista con agenda, ponentes y registro.",
+    "categoria": "Web",
+    "anio": 2024,
+    "tecnologias": [
+      "HTML",
+      "CSS"
+    ],
+    "estado": "Terminado",
+    "cliente": "Semillero universitario",
+    "repositorio": "https://github.com/sbd2006/landing-evento"
+  },
+  {
+    "id": 7,
+    "titulo": "Análisis de encuestas",
+    "descripcion": "Limpieza y análisis de respuestas de una encuesta estudiantil.",
+    "categoria": "Datos",
+    "anio": 2025,
+    "tecnologias": [
+      "Python",
+      "Pandas"
+    ],
+    "estado": "Terminado",
+    "cliente": "Bienestar universitario",
+    "repositorio": "https://github.com/sbd2006/analisis-encuestas"
+  },
+  {
+    "id": 8,
+    "titulo": "Clasificador de correos",
+    "descripcion": "Modelo que separa correos en consultas, quejas y solicitudes.",
+    "categoria": "IA",
+    "anio": 2025,
+    "tecnologias": [
+      "Python",
+      "Scikit-learn"
+    ],
+    "estado": "En progreso",
+    "cliente": "Proyecto académico",
+    "repositorio": "https://github.com/sbd2006/clasificador-correos"
+  },
+  {
+    "id": 9,
+    "titulo": "App de gastos",
+    "descripcion": "Registro de gastos diarios con resumen por categoría.",
+    "categoria": "Móvil",
+    "anio": 2024,
+    "tecnologias": [
+      "Flutter",
+      "SQLite"
+    ],
+    "estado": "Terminado",
+    "cliente": "Proyecto personal",
+    "repositorio": "https://github.com/sbd2006/app-gastos"
+  },
+  {
+    "id": 10,
+    "titulo": "Recordatorios por WhatsApp",
+    "descripcion": "Envío automático de recordatorios de citas a los clientes.",
+    "categoria": "Automatización",
+    "anio": 2026,
+    "tecnologias": [
+      "n8n",
+      "WhatsApp API"
+    ],
+    "estado": "Terminado",
+    "cliente": "Consultorio odontológico",
+    "repositorio": "https://github.com/sbd2006/recordatorios-whatsapp"
+  },
+  {
+    "id": 11,
+    "titulo": "Blog personal",
+    "descripcion": "Blog con lista de artículos, etiquetas y página de detalle.",
+    "categoria": "Web",
+    "anio": 2023,
+    "tecnologias": [
+      "React",
+      "Vite"
+    ],
+    "estado": "Terminado",
+    "cliente": "Proyecto personal",
+    "repositorio": "https://github.com/sbd2006/blog-personal"
+  },
+  {
+    "id": 12,
+    "titulo": "Reporte de inventario",
+    "descripcion": "Reporte semanal de existencias con alertas de productos bajos.",
+    "categoria": "Datos",
+    "anio": 2026,
+    "tecnologias": [
+      "SQL",
+      "Excel"
+    ],
+    "estado": "En progreso",
+    "cliente": "Ferretería",
+    "repositorio": "https://github.com/sbd2006/reporte-inventario"
+  },
+  {
+    "id": 13,
+    "titulo": "Generador de resúmenes",
+    "descripcion": "Herramienta que resume textos largos en puntos clave.",
+    "categoria": "IA",
+    "anio": 2026,
+    "tecnologias": [
+      "Gemini",
+      "React"
+    ],
+    "estado": "Terminado",
+    "cliente": "Proyecto académico",
+    "repositorio": "https://github.com/sbd2006/generador-resumenes"
+  },
+  {
+    "id": 14,
+    "titulo": "App de rutas",
+    "descripcion": "Muestra rutas de buses cercanas y tiempos aproximados.",
+    "categoria": "Móvil",
+    "anio": 2025,
+    "tecnologias": [
+      "React Native",
+      "Mapas"
+    ],
+    "estado": "Pausado",
+    "cliente": "Proyecto académico",
+    "repositorio": "https://github.com/sbd2006/app-rutas"
+  },
+  {
+    "id": 15,
+    "titulo": "Respaldo de archivos",
+    "descripcion": "Copia programada de archivos importantes a la nube.",
+    "categoria": "Automatización",
+    "anio": 2024,
+    "tecnologias": [
+      "Python",
+      "Google Drive API"
+    ],
+    "estado": "Terminado",
+    "cliente": "Pequeña empresa",
+    "repositorio": "https://github.com/sbd2006/respaldo-archivos"
+  },
+  {
+    "id": 16,
+    "titulo": "Página de restaurante",
+    "descripcion": "Menú en línea, horarios y botón para hacer reservas.",
+    "categoria": "Web",
+    "anio": 2026,
+    "tecnologias": [
+      "React",
+      "CSS"
+    ],
+    "estado": "En progreso",
+    "cliente": "Restaurante familiar",
+    "repositorio": "https://github.com/sbd2006/pagina-restaurante"
+  },
+  {
+    "id": 17,
+    "titulo": "Tablero de notas",
+    "descripcion": "Visualización del rendimiento académico por materia y semestre.",
+    "categoria": "Datos",
+    "anio": 2023,
+    "tecnologias": [
+      "Python",
+      "Matplotlib"
+    ],
+    "estado": "Terminado",
+    "cliente": "Proyecto académico",
+    "repositorio": "https://github.com/sbd2006/tablero-notas"
+  },
+  {
+    "id": 18,
+    "titulo": "Asistente de estudio",
+    "descripcion": "Genera preguntas de repaso a partir de los apuntes de clase.",
+    "categoria": "IA",
+    "anio": 2025,
+    "tecnologias": [
+      "Gemini",
+      "JavaScript"
+    ],
+    "estado": "En progreso",
+    "cliente": "Proyecto personal",
+    "repositorio": "https://github.com/sbd2006/asistente-estudio"
+  },
+  {
+    "id": 19,
+    "titulo": "App de hábitos",
+    "descripcion": "Seguimiento de hábitos diarios con racha de días cumplidos.",
+    "categoria": "Móvil",
+    "anio": 2026,
+    "tecnologias": [
+      "Flutter",
+      "Firebase"
+    ],
+    "estado": "Terminado",
+    "cliente": "Proyecto personal",
+    "repositorio": "https://github.com/sbd2006/app-habitos"
+  },
+  {
+    "id": 20,
+    "titulo": "Formulario a CRM",
+    "descripcion": "Pasa los datos de un formulario web directamente al CRM.",
+    "categoria": "Automatización",
+    "anio": 2025,
+    "tecnologias": [
+      "n8n",
+      "HubSpot"
+    ],
+    "estado": "Terminado",
+    "cliente": "Agencia de marketing",
+    "repositorio": "https://github.com/sbd2006/formulario-crm"
+  }
+]

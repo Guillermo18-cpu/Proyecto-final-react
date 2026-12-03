@@ -1,0 +1,17 @@
+
+[
+  {
+    "id": 1,
+    "programa": "Tecnología en Sistemas de Información",
+    "institucion": "Institución Universitaria Antonio José Camacho",
+    "estado": "En curso - Séptimo y último semestre",
+    "descripcion": "Formación orientada al desarrollo de software, bases de datos, sistemas de información y soluciones tecnológicas."
+  },
+  {
+    "id": 2,
+    "programa": "Técnico en Instalaciones Eléctricas Residenciales",
+    "institucion": "",
+    "estado": "Formación técnica",
+    "descripcion": "Formación en instalaciones eléctricas residenciales y conocimientos técnicos relacionados con sistemas eléctricos."
+  }
+]

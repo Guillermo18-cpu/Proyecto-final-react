@@ -1,0 +1,277 @@
+/* Vista de proyectos — línea de diseño neobrutalista (docs/maquetacion/2-proyectos.png)
+   Usa las variables de :root definidas en src/index.css */
+
+.proyectos {
+  position: relative;
+}
+
+/* Encabezado: ★ Mis proyectos · conteo */
+.proyectos-encabezado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.proyectos-icono {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--color-oscuro);
+  color: var(--color-blanco);
+  font-size: 16px;
+}
+
+.proyectos-encabezado h1 {
+  margin: 0;
+  font-family: 'Archivo Black', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+}
+
+.proyectos-conteo {
+  margin-left: auto;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.proyectos-mensaje {
+  font-weight: 700;
+}
+
+/* Filtros */
+.filtros-proyectos {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--color-amarillo);
+  border: var(--borde);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+
+.filtros-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.filtros-campo-busqueda {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filtros-campo span {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.filtros-campo select,
+.filtros-campo input {
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--color-blanco);
+  border: var(--borde);
+  border-radius: 10px;
+}
+
+.filtros-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boton-filtrar,
+.boton-limpiar,
+.paginacion button,
+.detalle-cerrar {
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--color-oscuro);
+  border: var(--borde);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 #111;
+  cursor: pointer;
+}
+
+.boton-filtrar,
+.boton-limpiar {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.boton-filtrar {
+  background: var(--color-rosa);
+}
+
+.boton-limpiar {
+  background: var(--color-blanco);
+}
+
+.boton-filtrar:active,
+.boton-limpiar:active,
+.paginacion button:active:not(:disabled),
+.detalle-cerrar:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #111;
+}
+
+/* Tarjetas */
+.proyectos-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* Paginación */
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.paginacion button {
+  padding: 7px 14px;
+  font-size: 14px;
+  background: var(--color-blanco);
+  box-shadow: 3px 3px 0 #111;
+}
+
+.paginacion button.paginacion-activa {
+  background: var(--color-amarillo);
+}
+
+.paginacion button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paginacion-texto {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+/* Sidebar de detalle */
+.detalle-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(17, 17, 17, 0.25);
+}
+
+.detalle-proyecto {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 11;
+  width: min(380px, 100%);
+  height: 100vh;
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--color-blanco);
+  border-left: var(--borde);
+  box-shadow: -6px 0 0 #111;
+}
+
+.detalle-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detalle-etiqueta {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-weight: 700;
+}
+
+.detalle-cerrar {
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--color-blanco);
+  box-shadow: 3px 3px 0 #111;
+}
+
+.detalle-imagen {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  margin: 18px 0 14px;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-weight: 700;
+  background: var(--color-celeste);
+  border: var(--borde);
+  border-radius: 12px;
+}
+
+.detalle-proyecto h2 {
+  margin: 0;
+  font-family: 'Archivo Black', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+}
+
+.detalle-descripcion {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.detalle-atributos {
+  margin: 0;
+}
+
+.detalle-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 2px solid #111;
+  font-size: 14px;
+}
+
+.detalle-fila dt {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-weight: 700;
+}
+
+.detalle-fila dd {
+  margin: 0;
+  text-align: right;
+}
+
+.detalle-fila a {
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .proyectos-tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .proyectos-tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .proyectos-conteo {
+    margin-left: 0;
+  }
+
+  .filtros-botones {
+    width: 100%;
+  }
+}

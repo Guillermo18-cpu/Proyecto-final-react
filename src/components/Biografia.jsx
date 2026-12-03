@@ -2,49 +2,51 @@
 import TarjetaBiografia from './TarjetaBiografia'
 
 const Biografia = () => {
+
   const informacion = [
     {
       id: 1,
-      numero: '01',
-      titulo: 'Formación académica',
+      titulo: 'Sobre mí',
       descripcion:
-        'Actualmente curso séptimo semestre de Tecnología en Sistemas de Información en la Institución Universitaria Antonio José Camacho.'
+        'Tengo 20 años y resido en Cali, Colombia. Actualmente curso el último semestre de Tecnología en Sistemas de Información en la UNIAJC. Me interesa el desarrollo de software y el aprendizaje continuo de nuevas tecnologías.'
     },
     {
       id: 2,
-      numero: '02',
-      titulo: 'Perfil profesional',
+      titulo: 'Habilidades personales',
       descripcion:
-        'Me interesa el desarrollo de software y la creación de soluciones informáticas que permitan resolver problemas y mejorar procesos.'
+        'Me caracterizo por ser una persona responsable, empática, con buena comunicación y capacidad para trabajar en equipo. Busco aportar soluciones y mantener buenas relaciones en los entornos laborales y académicos.'
     },
     {
       id: 3,
-      numero: '03',
-      titulo: 'Intereses tecnológicos',
+      titulo: 'Objetivos profesionales',
       descripcion:
-        'Tengo interés en el desarrollo web, las bases de datos, la inteligencia artificial y el aprendizaje de nuevas tecnologías.'
+        'Fortalecer mi pensamiento lógico y capacidad de resolución de problemas, adquirir nuevos conocimientos en programación y continuar creciendo profesionalmente como desarrollador de software.'
     }
   ]
 
   return (
     <section className="biografia">
+
       <h2>Sobre mí</h2>
 
       <p className="biografia-introduccion">
-        Conoce un poco más sobre mi formación, mis habilidades
-        y mis intereses profesionales.
+        Conoce un poco más sobre mi perfil personal,
+        mis habilidades y mis objetivos profesionales.
       </p>
 
       <div className="biografia-tarjetas">
-        {informacion.map((elemento) => (
+
+        {informacion.map(item => (
           <TarjetaBiografia
-            key={elemento.id}
-            numero={elemento.numero}
-            titulo={elemento.titulo}
-            descripcion={elemento.descripcion}
+            key={item.id}
+            numero={item.id}
+            titulo={item.titulo}
+            descripcion={item.descripcion}
           />
         ))}
+
       </div>
+
     </section>
   )
 }

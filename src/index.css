@@ -108,7 +108,7 @@ textarea:focus-visible {
   padding: 0;
 }
 
-.nav-lista button {
+.nav-lista a {
   background: white;
   color: #111;
   border: 2px solid #111;
@@ -117,10 +117,12 @@ textarea:focus-visible {
   font-size: 14px;
   font-weight: 700;
   box-shadow: 3px 3px 0 #111;
+  display: inline-block;
+  text-decoration: none;
 }
 
-.nav-lista button:hover,
-.nav-lista button.activo {
+.nav-lista a:hover,
+.nav-lista a.activo {
   background: var(--color-amarillo);
 }
 
@@ -147,7 +149,7 @@ textarea:focus-visible {
 }
 
 .boton-primario:hover:not(:disabled),
-.nav-lista button:active {
+.nav-lista a:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 #111;
 }
@@ -862,7 +864,7 @@ textarea:focus-visible {
     gap: 10px;
   }
 
-  .nav-lista button {
+  .nav-lista a {
     font-size: 12px;
     padding: 8px 10px;
   }

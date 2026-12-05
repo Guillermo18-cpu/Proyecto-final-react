@@ -1,7 +1,7 @@
-
+import { Link } from 'react-router'
 import imagenPerfil from '../assets/perfil.jpg'
 
-const Banner = ({ cambiarVista }) => {
+const Banner = () => {
   return (
     <section className="banner">
 
@@ -28,19 +28,13 @@ const Banner = ({ cambiarVista }) => {
 
         <div className="banner-botones">
 
-          <button
-            className="boton-primario"
-            onClick={() => cambiarVista('proyectos')}
-          >
+          <Link className="boton-primario" to="/proyectos">
             Ver proyectos
-          </button>
+          </Link>
 
-          <button
-            className="boton-secundario"
-            onClick={() => cambiarVista('contacto')}
-          >
+          <Link className="boton-secundario" to="/contacto">
             Contáctame
-          </button>
+          </Link>
 
         </div>
 

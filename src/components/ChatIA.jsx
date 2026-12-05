@@ -1,5 +1,5 @@
 
-import { useState, useContext } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import {
   ContextoChat,
   mensajeInicial
@@ -17,6 +17,16 @@ const ChatIA = () => {
   } = useContext(ContextoChat)
 
   const [mensaje, setMensaje] = useState('')
+
+  // Cada vez que llega un mensaje (o el aviso de "escribiendo"),
+  // la caja del chat baja sola hasta el último
+  useEffect(() => {
+    const caja = document.querySelector('.chat-mensajes')
+
+    if (caja) {
+      caja.scrollTop = caja.scrollHeight
+    }
+  }, [mensajes, cargando, error])
 
   const enviarMensaje = (evento) => {
 

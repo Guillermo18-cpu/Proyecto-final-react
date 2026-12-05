@@ -11,7 +11,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Emprendimiento local",
-    "repositorio": "https://github.com/sbd2006/tienda-en-linea"
+    "duracion": "3 semanas"
   },
   {
     "id": 2,
@@ -25,7 +25,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Tienda de ropa",
-    "repositorio": "https://github.com/sbd2006/dashboard-ventas"
+    "duracion": "1 mes"
   },
   {
     "id": 3,
@@ -39,7 +39,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Proyecto académico",
-    "repositorio": "https://github.com/sbd2006/chatbot-soporte"
+    "duracion": "2 semanas"
   },
   {
     "id": 4,
@@ -53,7 +53,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Proyecto personal",
-    "repositorio": "https://github.com/sbd2006/app-tareas"
+    "duracion": "6 semanas"
   },
   {
     "id": 5,
@@ -67,7 +67,7 @@
     ],
     "estado": "En progreso",
     "cliente": "Oficina contable",
-    "repositorio": "https://github.com/sbd2006/bot-facturas"
+    "duracion": "2 meses"
   },
   {
     "id": 6,
@@ -81,7 +81,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Semillero universitario",
-    "repositorio": "https://github.com/sbd2006/landing-evento"
+    "duracion": "3 semanas"
   },
   {
     "id": 7,
@@ -95,7 +95,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Bienestar universitario",
-    "repositorio": "https://github.com/sbd2006/analisis-encuestas"
+    "duracion": "1 mes"
   },
   {
     "id": 8,
@@ -109,7 +109,7 @@
     ],
     "estado": "En progreso",
     "cliente": "Proyecto académico",
-    "repositorio": "https://github.com/sbd2006/clasificador-correos"
+    "duracion": "2 semanas"
   },
   {
     "id": 9,
@@ -123,7 +123,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Proyecto personal",
-    "repositorio": "https://github.com/sbd2006/app-gastos"
+    "duracion": "6 semanas"
   },
   {
     "id": 10,
@@ -137,7 +137,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Consultorio odontológico",
-    "repositorio": "https://github.com/sbd2006/recordatorios-whatsapp"
+    "duracion": "2 meses"
   },
   {
     "id": 11,
@@ -151,7 +151,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Proyecto personal",
-    "repositorio": "https://github.com/sbd2006/blog-personal"
+    "duracion": "3 semanas"
   },
   {
     "id": 12,
@@ -165,7 +165,7 @@
     ],
     "estado": "En progreso",
     "cliente": "Ferretería",
-    "repositorio": "https://github.com/sbd2006/reporte-inventario"
+    "duracion": "1 mes"
   },
   {
     "id": 13,
@@ -179,7 +179,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Proyecto académico",
-    "repositorio": "https://github.com/sbd2006/generador-resumenes"
+    "duracion": "2 semanas"
   },
   {
     "id": 14,
@@ -193,7 +193,7 @@
     ],
     "estado": "Pausado",
     "cliente": "Proyecto académico",
-    "repositorio": "https://github.com/sbd2006/app-rutas"
+    "duracion": "6 semanas"
   },
   {
     "id": 15,
@@ -207,7 +207,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Pequeña empresa",
-    "repositorio": "https://github.com/sbd2006/respaldo-archivos"
+    "duracion": "2 meses"
   },
   {
     "id": 16,
@@ -221,7 +221,7 @@
     ],
     "estado": "En progreso",
     "cliente": "Restaurante familiar",
-    "repositorio": "https://github.com/sbd2006/pagina-restaurante"
+    "duracion": "3 semanas"
   },
   {
     "id": 17,
@@ -235,7 +235,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Proyecto académico",
-    "repositorio": "https://github.com/sbd2006/tablero-notas"
+    "duracion": "1 mes"
   },
   {
     "id": 18,
@@ -249,7 +249,7 @@
     ],
     "estado": "En progreso",
     "cliente": "Proyecto personal",
-    "repositorio": "https://github.com/sbd2006/asistente-estudio"
+    "duracion": "2 semanas"
   },
   {
     "id": 19,
@@ -263,7 +263,7 @@
     ],
     "estado": "Terminado",
     "cliente": "Proyecto personal",
-    "repositorio": "https://github.com/sbd2006/app-habitos"
+    "duracion": "6 semanas"
   },
   {
     "id": 20,
@@ -277,6 +277,6 @@
     ],
     "estado": "Terminado",
     "cliente": "Agencia de marketing",
-    "repositorio": "https://github.com/sbd2006/formulario-crm"
+    "duracion": "2 meses"
   }
 ]

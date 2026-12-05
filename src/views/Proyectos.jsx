@@ -91,6 +91,12 @@ const Proyectos = () => {
     setPaginaActual(1)
   }
 
+  // Al cambiar de página se vuelve al inicio para ver la nueva lista desde arriba
+  const cambiarPagina = (numero) => {
+    setPaginaActual(numero)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const limpiarFiltros = () => {
     setCategoria('Todas')
     setBusqueda('')
@@ -105,11 +111,14 @@ const Proyectos = () => {
 
         <h1>Mis proyectos</h1>
 
-        <span className="proyectos-conteo">
-          {proyectosFiltrados.length}{' '}
-          {proyectosFiltrados.length === 1 ? 'proyecto' : 'proyectos'} ·{' '}
-          {PROYECTOS_POR_PAGINA} por página
-        </span>
+        {/* El contador solo aparece cuando ya cargaron los proyectos */}
+        {!cargando && !error && (
+          <span className="proyectos-conteo">
+            {proyectosFiltrados.length}{' '}
+            {proyectosFiltrados.length === 1 ? 'proyecto' : 'proyectos'} ·{' '}
+            {PROYECTOS_POR_PAGINA} por página
+          </span>
+        )}
       </div>
 
       {cargando && <p className="proyectos-mensaje">Cargando proyectos...</p>}
@@ -147,7 +156,7 @@ const Proyectos = () => {
               <Paginacion
                 paginaActual={paginaActual}
                 totalPaginas={totalPaginas}
-                cambiarPagina={setPaginaActual}
+                cambiarPagina={cambiarPagina}
               />
             </>
           )}

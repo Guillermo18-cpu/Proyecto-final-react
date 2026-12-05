@@ -1,0 +1,244 @@
+/* Vista Propuesta de valor — línea neobrutalista (docs/maquetacion/5-propuesta-valor.png)
+   Usa las variables de :root definidas en src/index.css */
+
+/* Título */
+.propuesta-encabezado {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.propuesta-etiqueta {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.propuesta-encabezado h1 {
+  margin: 10px 0 0;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.1;
+}
+
+.propuesta-resaltado {
+  display: inline-block;
+  padding: 0 12px;
+  background: var(--color-amarillo);
+  border: var(--borde);
+  box-shadow: 4px 4px 0 var(--color-oscuro);
+  transform: rotate(-2deg);
+}
+
+.propuesta-mensaje {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+}
+
+/* Carrusel */
+.carrusel-diapositiva {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 170px;
+  padding: 28px;
+  border: var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+.carrusel-diapositiva.rosa {
+  background: var(--color-rosa);
+}
+
+.carrusel-diapositiva.amarillo {
+  background: var(--color-amarillo);
+}
+
+.carrusel-diapositiva.celeste {
+  background: var(--color-celeste);
+}
+
+.carrusel-diapositiva.verde {
+  background: var(--color-verde);
+}
+
+.carrusel-texto {
+  flex: 1;
+  text-align: center;
+}
+
+.carrusel-contador {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.carrusel-texto h2 {
+  margin: 8px 0;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.carrusel-texto p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.carrusel-flecha {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  background: var(--color-blanco);
+  color: var(--color-oscuro);
+  border: var(--borde);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--color-oscuro);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.carrusel-flecha:hover {
+  background: var(--color-amarillo);
+}
+
+.carrusel-flecha:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-oscuro);
+}
+
+.carrusel-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.carrusel-punto {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: var(--color-blanco);
+  border: 2px solid var(--color-oscuro);
+  border-radius: 50%;
+}
+
+.carrusel-punto.activo {
+  background: var(--color-oscuro);
+}
+
+/* Sección secundaria: fuera de la pantalla */
+.propuesta-secundaria {
+  margin-top: 56px;
+}
+
+.personal-encabezado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.personal-icono {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--color-oscuro);
+  color: var(--color-blanco);
+  font-size: 16px;
+}
+
+.personal-encabezado h2 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.personal-nota {
+  margin-left: auto;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+}
+
+.tarjeta-personal {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 24px 28px;
+  background: var(--color-blanco);
+  border: var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+/* Foto tipo polaroid */
+.personal-foto {
+  flex-shrink: 0;
+  width: 150px;
+  margin: 0;
+  padding: 8px 8px 4px;
+  background: var(--color-blanco);
+  border: var(--borde);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--color-oscuro);
+  transform: rotate(-3deg);
+}
+
+.personal-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-oscuro);
+  object-fit: cover;
+  /* La foto es vertical: se recorta por abajo para no cortar la cara */
+  object-position: center top;
+}
+
+.personal-foto figcaption {
+  margin-top: 4px;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.personal-texto h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.personal-texto p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.personal-texto .personal-aporte {
+  margin-top: 12px;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .carrusel-diapositiva {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 22px 18px;
+  }
+
+  /* En celular el texto ocupa toda la fila y las flechas quedan debajo */
+  .carrusel-texto {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  .personal-nota {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .tarjeta-personal {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+}

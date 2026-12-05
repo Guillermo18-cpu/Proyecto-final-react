@@ -425,6 +425,12 @@ textarea:focus-visible {
   margin: 6px 0;
 }
 
+.footer-etiqueta {
+  display: block;
+  margin-bottom: 8px;
+  font: 13px 'Space Mono', monospace;
+}
+
 .footer .boton-primario {
   background: var(--color-amarillo);
   margin-top: 12px;

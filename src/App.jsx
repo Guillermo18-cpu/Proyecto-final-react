@@ -6,6 +6,7 @@ import Presentacion from './views/Presentacion'
 import StackTecnologico from './views/StackTecnologico'
 import Contacto from './views/Contacto'
 import Proyectos from './views/Proyectos'
+import PropuestaValor from './views/PropuestaValor'
 
 const App = () => {
   const [vistaActual, setVistaActual] = useState('inicio')
@@ -31,7 +32,7 @@ const App = () => {
         )}
 
         {vistaActual === 'propuesta' && (
-          <h1>Propuesta de valor</h1>
+          <PropuestaValor />
         )}
 
         {vistaActual === 'contacto' && (
@@ -39,7 +40,7 @@ const App = () => {
         )}
       </main>
 
-      <Footer />
+      <Footer cambiarVista={setVistaActual} />
     </>
   )
 }

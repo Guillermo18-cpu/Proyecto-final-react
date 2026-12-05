@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "titulo": "Entrego proyectos completos",
+    "texto": "Más de 20 proyectos en web, datos e inteligencia artificial.",
+    "color": "rosa"
+  },
+  {
+    "id": 2,
+    "titulo": "Uso la IA con criterio",
+    "texto": "La IA me ayuda a investigar y revisar, pero cada línea la entiendo y la puedo explicar.",
+    "color": "amarillo"
+  },
+  {
+    "id": 3,
+    "titulo": "Código ordenado y fácil de mantener",
+    "texto": "Componentes pequeños, nombres claros y control de versiones con Git.",
+    "color": "celeste"
+  },
+  {
+    "id": 4,
+    "titulo": "Sé trabajar en equipo",
+    "texto": "Divido las tareas, reviso el trabajo de mis compañeros y entrego a tiempo.",
+    "color": "verde"
+  }
+]

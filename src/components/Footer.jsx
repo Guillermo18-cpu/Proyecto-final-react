@@ -1,11 +1,7 @@
 
-const Footer = ({ cambiarVista }) => {
-  // El footer está al final de la página: al ir a Contacto se sube al inicio
-  const irAContacto = () => {
-    cambiarVista('contacto')
-    window.scrollTo(0, 0)
-  }
+import { Link } from 'react-router'
 
+const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-contenido">
@@ -14,9 +10,14 @@ const Footer = ({ cambiarVista }) => {
 
           <h2>¿Trabajamos juntos?</h2>
 
-          <button className="boton-primario" onClick={irAContacto}>
+          {/* scrollTo: si ya estoy en Contacto, igual sube al formulario */}
+          <Link
+            className="boton-primario"
+            to="/contacto"
+            onClick={() => window.scrollTo(0, 0)}
+          >
             Escríbeme →
-          </button>
+          </Link>
         </section>
 
         <section className="footer-informacion">

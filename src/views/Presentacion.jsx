@@ -3,10 +3,10 @@ import Banner from '../components/Banner'
 import Biografia from '../components/Biografia'
 import RedesSociales from '../components/RedesSociales'
 
-const Presentacion = ({ cambiarVista }) => {
+const Presentacion = () => {
   return (
     <>
-      <Banner cambiarVista={cambiarVista} />
+      <Banner />
 
       <Biografia />
 

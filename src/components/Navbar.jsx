@@ -1,55 +1,32 @@
+import { NavLink } from 'react-router'
 
-const Navbar = ({ vistaActual, cambiarVista }) => {
+// Enlaces del menú: NavLink marca con la clase "activo" la ruta actual
+const enlaces = [
+  { ruta: '/', texto: 'Inicio' },
+  { ruta: '/proyectos', texto: 'Proyectos' },
+  { ruta: '/stack', texto: 'Stack tecnológico' },
+  { ruta: '/propuesta', texto: 'Propuesta de valor' },
+  { ruta: '/contacto', texto: 'Contacto' }
+]
+
+const Navbar = () => {
   return (
     <header className="header">
       <nav className="navbar">
         <span className="logo">Portafolio</span>
 
         <ul className="nav-lista">
-          <li>
-            <button
-              className={vistaActual === 'inicio' ? 'activo' : ''}
-              onClick={() => cambiarVista('inicio')}
-            >
-              Inicio
-            </button>
-          </li>
-
-          <li>
-            <button
-              className={vistaActual === 'proyectos' ? 'activo' : ''}
-              onClick={() => cambiarVista('proyectos')}
-            >
-              Proyectos
-            </button>
-          </li>
-
-          <li>
-            <button
-              className={vistaActual === 'stack' ? 'activo' : ''}
-              onClick={() => cambiarVista('stack')}
-            >
-              Stack tecnológico
-            </button>
-          </li>
-
-          <li>
-            <button
-              className={vistaActual === 'propuesta' ? 'activo' : ''}
-              onClick={() => cambiarVista('propuesta')}
-            >
-              Propuesta de valor
-            </button>
-          </li>
-
-          <li>
-            <button
-              className={vistaActual === 'contacto' ? 'activo' : ''}
-              onClick={() => cambiarVista('contacto')}
-            >
-              Contacto
-            </button>
-          </li>
+          {enlaces.map((enlace) => (
+            <li key={enlace.ruta}>
+              <NavLink
+                to={enlace.ruta}
+                end={enlace.ruta === '/'}
+                className={({ isActive }) => (isActive ? 'activo' : '')}
+              >
+                {enlace.texto}
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>

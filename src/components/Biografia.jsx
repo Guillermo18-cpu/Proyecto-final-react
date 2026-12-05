@@ -8,7 +8,7 @@ const Biografia = () => {
       id: 1,
       titulo: 'Sobre mí',
       descripcion:
-        'Tengo 20 años y resido en Cali, Colombia. Actualmente curso el último semestre de Tecnología en Sistemas de Información en la UNIAJC. Me interesa el desarrollo de software y el aprendizaje continuo de nuevas tecnologías.'
+        'Tengo 20 años y resido en Cali, Colombia. Actualmente curso el séptimo y último semestre de Tecnología en Sistemas de Información en la UNIAJC. Me interesa el desarrollo de software y el aprendizaje continuo de nuevas tecnologías.'
     },
     {
       id: 2,

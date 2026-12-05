@@ -53,11 +53,14 @@ const ChatIA = () => {
 
       .then(respuesta => {
 
-        return respuesta.json().then(datos => {
+        // Si el servidor del chat no está encendido la respuesta
+        // no trae JSON: se usa un objeto vacío para mostrar un aviso claro
+        return respuesta.json().catch(() => ({})).then(datos => {
 
           if (!respuesta.ok) {
             throw new Error(
-              datos.error || 'Error de conexión'
+              datos.error ||
+                'El asistente no está disponible en este momento. Puedes usar el formulario de contacto.'
             )
           }
 

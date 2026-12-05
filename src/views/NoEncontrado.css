@@ -1,0 +1,44 @@
+/* Página 404 — línea neobrutalista. Usa las variables de :root (src/index.css) */
+
+.no-encontrado {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 40px 28px;
+  text-align: center;
+  background: var(--color-blanco);
+  border: var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+.no-encontrado-codigo {
+  display: inline-block;
+  padding: 4px 16px;
+  background: var(--color-amarillo);
+  border: var(--borde);
+  box-shadow: 4px 4px 0 var(--color-oscuro);
+  font-family: 'Archivo Black', Impact, sans-serif;
+  font-size: 44px;
+  transform: rotate(-2deg);
+}
+
+.no-encontrado h1 {
+  margin: 24px 0 10px;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.no-encontrado p {
+  margin: 0 0 24px;
+}
+
+.no-encontrado code {
+  font-family: 'Space Mono', monospace;
+  word-break: break-all;
+}
+
+.no-encontrado-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}

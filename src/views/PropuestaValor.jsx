@@ -10,10 +10,9 @@ import './PropuestaValor.css'
 const perfil = {
   nombre: 'Juan Guillermo Sanchez',
   foto: fotoPerfil,
-  hobby: 'montar bicicleta los fines de semana por los alrededores de Cali.',
-  datoCurioso: 'mi primer programa fue una calculadora de notas para mis compañeros.',
+  hobby: 'comer rico y jugar en la PlayStation.',
   aporte:
-    'Las rutas largas me dieron constancia: avanzo paso a paso hasta terminar lo que empiezo.'
+    'Los videojuegos me enseñaron a no rendirme en un nivel difícil: pruebo, fallo y vuelvo a intentar, igual que cuando corrijo un error en el código.'
 }
 
 const PropuestaValor = () => {

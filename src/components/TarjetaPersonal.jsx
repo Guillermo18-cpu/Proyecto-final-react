@@ -14,9 +14,12 @@ const TarjetaPersonal = ({ perfil }) => {
           <strong>Hobby:</strong> {perfil.hobby}
         </p>
 
-        <p>
-          <strong>Dato curioso:</strong> {perfil.datoCurioso}
-        </p>
+        {/* El dato curioso es opcional: solo se muestra si existe */}
+        {perfil.datoCurioso && (
+          <p>
+            <strong>Dato curioso:</strong> {perfil.datoCurioso}
+          </p>
+        )}
 
         <p className="personal-aporte">{perfil.aporte}</p>
       </div>

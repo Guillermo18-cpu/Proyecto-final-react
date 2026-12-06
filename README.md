@@ -1,405 +1,1040 @@
+
 # Portafolio personal | React + Vite
 
-Aplicación web académica para presentar un perfil profesional, consultar proyectos, conocer habilidades y establecer contacto mediante un formulario y un asistente conversacional.
+Aplicación web académica que presenta el perfil profesional de Juan Guillermo Sánchez, permite consultar proyectos, conocer sus habilidades y experiencia laboral, y establecer contacto mediante un formulario y un asistente conversacional conectado a Google Gemini.
 
-**Institución Universitaria Antonio José Camacho · Tecnología en Sistemas de Información · Desarrollo de Apps asistido con IA · Grupo 711**
+**Institución Universitaria Antonio José Camacho (UNIAJC)**
 
-**Autores:** Juan Guillermo Sánchez y Samuel Beltrán Dávila.
+- **Programa:** Tecnología en Sistemas de Información.
+- **Asignatura:** Desarrollo de Apps asistido con IA.
+- **Grupo:** 711.
+- **Autores:** Juan Guillermo Sánchez y Samuel Beltrán Dávila.
+- **Estado:** Proyecto finalizado — cinco vistas implementadas.
+- **Año:** 2026.
 
-**Estado:** en desarrollo — vistas de Presentación, Stack tecnológico y Contacto publicadas en `main`; vistas de Proyectos y Propuesta de valor, integración de IA y revisión conjunta pendientes.
+**Repositorio:** [Proyecto-final-react](https://github.com/Guillermo18-cpu/Proyecto-final-react)
 
-## Contenido
+---
+
+## Tabla de contenido
 
 - [Objetivo y alcance](#objetivo-y-alcance)
 - [Tecnologías](#tecnologías)
 - [Instalación y ejecución](#instalación-y-ejecución)
-- [Arquitectura](#arquitectura)
+- [Arquitectura y estructura](#arquitectura-y-estructura)
 - [Módulos y funcionamiento](#módulos-y-funcionamiento)
 - [Diseño y navegación](#diseño-y-navegación)
 - [Inteligencia artificial](#inteligencia-artificial)
-- [Pruebas](#pruebas)
+- [Pruebas funcionales](#pruebas-funcionales)
 - [Organización del desarrollo](#organización-del-desarrollo)
-- [Estado y próximos pasos](#estado-y-próximos-pasos)
+- [Alcance y limitaciones](#alcance-y-limitaciones)
+- [Conclusiones](#conclusiones)
+- [Referencias](#referencias)
+
+---
 
 ## Objetivo y alcance
 
-Construir un portafolio web que centralice información profesional y facilite la consulta de proyectos, tecnologías, experiencia y canales de contacto. El proyecto aplica los fundamentos de JavaScript, React y desarrollo asistido por inteligencia artificial estudiados en la asignatura.
+Desarrollar un portafolio personal interactivo que centralice información académica y profesional, facilite la exploración de proyectos y ofrezca un canal de consulta mediante inteligencia artificial.
 
-El alcance comprende cinco vistas, navegación sin recarga completa de página, componentes reutilizables, carga asíncrona de datos, validación de formularios y una futura conexión real con un modelo de IA. No se contempla autenticación, administración de usuarios ni almacenamiento remoto de contactos en la implementación actual.
+El proyecto integra los conceptos de JavaScript, React y desarrollo asistido por inteligencia artificial estudiados durante la asignatura.
+
+La aplicación fue desarrollada colaborativamente por dos estudiantes y representa el perfil profesional de Juan Guillermo Sánchez.
+
+El sistema comprende cinco vistas principales:
+
+1. Presentación y biografía.
+2. Proyectos.
+3. Stack tecnológico y estudios.
+4. Propuesta de valor.
+5. Chat de conversación y formulario de contacto.
+
+La implementación incluye componentes reutilizables, navegación mediante rutas, consumo asíncrono de archivos JSON, filtros, paginación, validación de formularios, gestión de estado compartido y comunicación real con un modelo de inteligencia artificial mediante un servidor local.
+
+---
 
 ## Tecnologías
 
-| Tecnología | Uso |
-| --- | --- |
-| React | Componentes funcionales, props, estados y efectos. |
-| Vite | Servidor de desarrollo y compilación. |
-| JavaScript (ES6+) | Funciones flecha, objetos, arreglos, eventos y promesas. |
-| JSX | Estructura de las interfaces. |
-| CSS | Diseño visual, Flexbox, Grid y adaptación a pantallas. |
-| JSON | Datos de tecnologías, herramientas de IA y experiencias. |
-| Fetch API | Lectura asíncrona de archivos JSON. |
-| Git y GitHub | Control de versiones y colaboración. |
-| npm | Gestión de dependencias y scripts. |
+| Tecnología | Aplicación en el proyecto |
+|---|---|
+| React | Componentes funcionales, props, useState, useEffect y useContext. |
+| Vite | Servidor de desarrollo, proxy y compilación del frontend. |
+| JavaScript | Funciones flecha, arreglos, objetos, eventos y promesas. |
+| JSX | Construcción de interfaces mediante componentes. |
+| React Router | Navegación entre las diferentes vistas de la aplicación. |
+| CSS | Diseño neobrutalista, Flexbox, Grid y adaptación a diferentes dispositivos. |
+| JSON | Almacenamiento de información de proyectos, tecnologías, experiencias y estudios. |
+| Fetch API | Consumo asíncrono de datos y comunicación con el backend. |
+| Node.js | Servidor HTTP para la conexión con la inteligencia artificial. |
+| Google Gemini API | Generación de respuestas del asistente virtual. |
+| sessionStorage | Persistencia temporal del historial de conversación. |
+| ESLint | Análisis estático del código. |
+| Git y GitHub | Control de versiones y desarrollo colaborativo. |
+| npm | Gestión de dependencias y ejecución de scripts. |
 
-El boilerplate documentado utiliza React `^19.1.0` y Vite `^6.3.5`. Las versiones definitivas son las declaradas en `package.json` y `package-lock.json` del repositorio integrado.
+### Versiones
+
+Las versiones resueltas en el archivo `package-lock.json` son:
+
+- React: 19.3.1.
+- Vite: 6.4.6.
+- React Router: 8.5.3.
+
+Las dependencias y sus respectivos rangos de versiones se encuentran definidos en `package.json`.
+
+---
 
 ## Instalación y ejecución
 
-### Requisitos
+### Requisitos previos
 
 - Git.
-- Node.js compatible con la versión de Vite del proyecto (se recomienda Node.js 22 LTS).
+- Node.js 22.22.0 o superior.
 - npm.
+- Conexión a Internet.
+- Una API Key de Google Gemini para utilizar el asistente virtual.
 
-### Desarrollo local
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/Guillermo18-cpu/Proyecto-final-react.git
+```
+
+### 2. Ingresar al proyecto
+
+```bash
 cd Proyecto-final-react
+```
+
+### 3. Instalar las dependencias
+
+```bash
 npm install
+```
+
+### 4. Configurar la API de inteligencia artificial
+
+Obtener una API Key desde Google AI Studio:
+
+https://aistudio.google.com/app/apikey
+
+Crear un archivo llamado `.env.local` en la raíz del proyecto, al mismo nivel del archivo `package.json`.
+
+Agregar las siguientes variables de entorno:
+
+```env
+GEMINI_API_KEY=TU_CLAVE_PRIVADA
+GEMINI_MODELO=gemini-3.5-flash-lite
+```
+
+Reemplazar `TU_CLAVE_PRIVADA` por la clave generada en Google AI Studio.
+
+El modelo configurado durante el desarrollo del proyecto corresponde a Gemini 3.5 Flash-Lite.
+
+El archivo `.env.example` sirve como referencia para identificar las variables de entorno necesarias, sin exponer las credenciales privadas.
+
+> Importante: la API Key no debe publicarse en GitHub ni incorporarse al código del frontend. El archivo `.env.local` se encuentra excluido mediante `.gitignore`.
+
+### 5. Ejecutar la aplicación
+
+```bash
 npm run dev
 ```
 
-Abrir la URL indicada por Vite, normalmente `http://localhost:5173/`. La rama `main` contiene la versión integrada; las ramas `guillermo` y `samuel` contienen el trabajo de cada integrante antes de integrarse.
+Este comando inicia automáticamente:
 
-### Scripts
+- El servidor de desarrollo de React mediante Vite.
+- El servidor backend de Node.js encargado de la conexión con Gemini.
 
-| Comando | Descripción |
-| --- | --- |
-| `npm run dev` | Inicia el servidor local. |
-| `npm run build` | Genera la compilación de producción en `dist/`. |
-| `npm run preview` | Previsualiza la compilación local. |
-| `npm run lint` | Ejecuta la revisión de ESLint. |
+No es necesario ejecutar ambos servidores en terminales independientes.
 
-La interfaz actual no necesita una API key para iniciar. La configuración de IA se documentará cuando se defina el mecanismo de integración en clase.
+### Direcciones locales
 
-## Arquitectura
+| Servicio | Dirección |
+|---|---|
+| Frontend | http://localhost:5173/ |
+| Backend | http://127.0.0.1:3001 |
+| Endpoint del chat | /api/chat |
 
-La aplicación separa las vistas, los componentes reutilizables, los recursos visuales y los datos. `App.jsx` administra la vista activa mediante `useState` y renderizado condicional; `Navbar` y `Footer` son componentes compartidos.
+La dirección del frontend puede variar dependiendo de los puertos disponibles.
 
-### Estructura actual del repositorio
+Si no se configura el archivo `.env.local`, las vistas de la aplicación permanecen disponibles, pero el asistente virtual no podrá generar respuestas.
+
+Para finalizar la ejecución, presionar:
 
 ```text
-Proyecto-final-react/
-├── docs/
-│   ├── maquetacion.md
-│   └── maquetacion/          # imágenes de las 5 vistas
-├── public/
-│   ├── datos/
-│   │   ├── tecnologias.json
-│   │   ├── herramientasIA.json
-│   │   └── experiencias.json
-│   └── imagenes/
-│       ├── react-original.svg
-│       ├── javascript-original.svg
-│       └── microsoftsqlserver-original.svg
-├── src/
-│   ├── assets/
-│   │   └── perfil.jpg
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── Banner.jsx
-│   │   ├── Biografia.jsx
-│   │   ├── TarjetaBiografia.jsx
-│   │   ├── RedesSociales.jsx
-│   │   ├── Footer.jsx
-│   │   ├── TarjetaTecnologia.jsx
-│   │   ├── HerramientasIA.jsx
-│   │   ├── Timeline.jsx
-│   │   ├── ChatIA.jsx
-│   │   └── FormularioContacto.jsx
-│   ├── views/
-│   │   ├── Presentacion.jsx
-│   │   ├── StackTecnologico.jsx
-│   │   └── Contacto.jsx
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── vite.config.js
-├── eslint.config.js
-├── package.json
-└── README.md
+Ctrl + C
 ```
 
-La estructura de proyectos y propuesta de valor se incorporará después de revisar la rama de Samuel; no se asignan nombres de archivos no confirmados.
+### Scripts disponibles
 
-### Diagrama de componentes
+| Comando | Descripción |
+|---|---|
+| npm run dev | Inicia el frontend y el backend simultáneamente. |
+| npm run build | Genera la compilación de producción del frontend. |
+| npm run preview | Permite visualizar la compilación local del frontend. |
+| npm run lint | Ejecuta el análisis estático mediante ESLint. |
+
+El comando `npm run preview` no inicia automáticamente el backend de inteligencia artificial.
+
+---
+
+## Arquitectura y estructura
+
+El proyecto se encuentra organizado mediante una arquitectura basada en componentes reutilizables, separación de responsabilidades, gestión de estados y comunicación entre el frontend y el backend.
+
+La aplicación utiliza React Router para administrar las rutas y un proveedor de contexto para compartir el estado del asistente virtual.
+
+### Diagrama general de arquitectura
 
 ```mermaid
 flowchart TD
-    M[main.jsx] --> A[App.jsx]
-    A --> N[Navbar]
-    A --> V{vistaActual}
-    A --> F[Footer]
-    V --> P[Presentacion]
-    V --> S[StackTecnologico]
-    V --> C[Contacto]
-    V -. Integracion .-> PR[Proyectos]
-    V -. Integracion .-> PV[Propuesta de valor]
-    P --> B[Banner]
-    P --> BIO[Biografia]
-    BIO --> TB[TarjetaBiografia]
-    P --> R[RedesSociales]
-    S --> TT[TarjetaTecnologia]
-    S --> H[HerramientasIA]
-    S --> T[Timeline]
-    C --> CH[ChatIA]
-    C --> FC[FormularioContacto]
+    A[main.jsx] --> B[BrowserRouter]
+    B --> C[ProveedorChat]
+    C --> D[App.jsx]
+    D --> E[Navbar]
+    D --> F[Routes]
+    D --> G[Footer]
+
+    F --> H[Presentacion]
+    F --> I[Proyectos]
+    F --> J[Stack Tecnologico]
+    F --> K[Propuesta de Valor]
+    F --> L[Contacto]
+    F --> M[Pagina 404]
+
+    L --> N[ChatIA]
+    L --> O[FormularioContacto]
+
+    I --> P[Archivos JSON]
+    J --> P
+    K --> P
+
+    N --> Q[Servidor Node.js]
+    Q --> R[Google Gemini API]
 ```
+
+### Estructura de carpetas
+
+```text
+Proyecto-final-react/
+│
+├── docs/
+│   ├── maquetacion.md
+│   └── maquetacion/
+│
+├── public/
+│   ├── datos/
+│   │   ├── estudios.json
+│   │   ├── experiencias.json
+│   │   ├── herramientasIA.json
+│   │   ├── proyectos.json
+│   │   ├── razones.json
+│   │   └── tecnologias.json
+│   │
+│   └── imagenes/
+│       ├── javascript-original.svg
+│       ├── microsoftsqlserver-original.svg
+│       └── react-original.svg
+│
+├── server/
+│   ├── iniciar.mjs
+│   └── servidor.mjs
+│
+├── src/
+│   ├── assets/
+│   │   └── perfil.jpg
+│   │
+│   ├── components/
+│   │   ├── Banner.jsx
+│   │   ├── Biografia.jsx
+│   │   ├── Carrusel.jsx
+│   │   ├── ChatIA.jsx
+│   │   ├── DetalleProyecto.jsx
+│   │   ├── Estudios.jsx
+│   │   ├── FiltrosProyectos.jsx
+│   │   ├── Footer.jsx
+│   │   ├── FormularioContacto.jsx
+│   │   ├── HerramientasIA.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Paginacion.jsx
+│   │   ├── RedesSociales.jsx
+│   │   ├── TarjetaBiografia.jsx
+│   │   ├── TarjetaPersonal.jsx
+│   │   ├── TarjetaProyecto.jsx
+│   │   ├── TarjetaProyecto.css
+│   │   ├── TarjetaTecnologia.jsx
+│   │   └── Timeline.jsx
+│   │
+│   ├── context/
+│   │   └── ContextoChat.jsx
+│   │
+│   ├── views/
+│   │   ├── Contacto.jsx
+│   │   ├── NoEncontrado.jsx
+│   │   ├── NoEncontrado.css
+│   │   ├── Presentacion.jsx
+│   │   ├── PropuestaValor.jsx
+│   │   ├── PropuestaValor.css
+│   │   ├── Proyectos.jsx
+│   │   ├── Proyectos.css
+│   │   └── StackTecnologico.jsx
+│   │
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+│
+├── .env.example
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+Los archivos generados, las dependencias instaladas y las credenciales privadas no forman parte del árbol de archivos publicado.
+
+---
 
 ## Módulos y funcionamiento
 
 ### 1. Presentación y biografía
 
-Punto de entrada del portafolio. Incluye banner con imagen y descripción del perfil, biografía con tres elementos, dos enlaces sociales, navbar y footer. Los botones **Ver proyectos** y **Contáctame** cambian la vista mediante la función recibida por props.
+**Ruta:** `/`
 
-**Requerimientos:**
+La vista de presentación constituye el punto de entrada del portafolio y permite conocer el perfil personal, académico y profesional de Juan Guillermo Sánchez.
 
-- Título de la página y header (logo o nombre opcional).
-- Navbar para acceder a las demás secciones.
-- Banner de presentación con imagen representativa y descripción del perfil.
-- Dos botones de call to action: ver proyectos y contacto.
-- Biografía con mínimo 3 elementos.
-- Mínimo 2 redes sociales.
-- Footer con información de resumen.
+#### Funcionalidades
+
+- Banner principal de presentación.
+- Fotografía representativa del perfil.
+- Descripción profesional.
+- Tres elementos de biografía.
+- Presentación de habilidades personales.
+- Objetivos profesionales.
+- Enlaces a GitHub y LinkedIn.
+- Botón de acceso a la sección de proyectos.
+- Botón de acceso a la sección de contacto.
+- Navbar y footer compartidos.
+
+#### Componentes
 
 | Componente | Responsabilidad |
-| --- | --- |
-| `Presentacion` | Agrupa las secciones de inicio. |
-| `Banner` | Presentación, fotografía y llamadas a la acción. |
-| `Biografia` | Define el arreglo de información biográfica. |
-| `TarjetaBiografia` | Renderiza cada elemento mediante props. |
-| `RedesSociales` | Genera enlaces externos a partir de un arreglo. |
-| `Navbar` / `Footer` | Navegación y resumen compartidos. |
+|---|---|
+| Presentacion.jsx | Agrupa los componentes de la vista principal. |
+| Banner.jsx | Presenta la fotografía, descripción y llamadas a la acción. |
+| Biografia.jsx | Organiza la información personal y profesional. |
+| TarjetaBiografia.jsx | Renderiza los elementos de biografía mediante props. |
+| RedesSociales.jsx | Presenta los enlaces a las redes profesionales. |
+| Navbar.jsx | Permite navegar entre las vistas. |
+| Footer.jsx | Presenta información general y acceso a contacto. |
 
-Pendiente: confirmar el enlace personal de LinkedIn y el contenido definitivo del perfil.
+La implementación utiliza arreglos de objetos, renderizado dinámico mediante `map()` y componentes reutilizables.
+
+---
 
 ### 2. Proyectos
 
-Módulo a cargo de Samuel.
+**Ruta:** `/proyectos`
 
-**Requerimientos:**
+La vista permite consultar un catálogo de 20 registros de proyectos almacenados en el archivo:
 
-- Título de la página.
-- Mostrar inicialmente diez proyectos y permitir navegar entre páginas de diez elementos.
-- Representar cada proyecto en una tarjeta con cinco atributos obligatorios.
-- Abrir un sidebar con los ocho atributos del proyecto seleccionado.
-- Filtrar por dos atributos; uno mediante selector y el otro de libre elección.
-- Incorporar acciones de Filtrar y Limpiar filtros.
+```text
+public/datos/proyectos.json
+```
 
-Flujo previsto: cargar proyectos → aplicar filtros → paginar resultados → seleccionar proyecto → visualizar detalle. Los nombres de atributos, componentes y estado real se confirmarán al integrar la rama correspondiente.
+La información se obtiene mediante Fetch API y se administra utilizando los hooks `useState` y `useEffect`.
 
-### 3. Stack tecnológico y estudios
+#### Funcionalidades
 
-Presenta tecnologías con imágenes y descripciones, herramientas de IA y tres experiencias laborales en una línea de tiempo.
+- Visualización de 20 proyectos.
+- Paginación de 10 proyectos por página.
+- Filtro mediante categoría.
+- Búsqueda mediante título.
+- Búsqueda sin distinción de mayúsculas o tildes.
+- Botón para aplicar filtros.
+- Botón para limpiar filtros.
+- Visualización del detalle de cada proyecto.
+- Panel lateral para información ampliada.
+- Manejo de estados de carga, errores y resultados vacíos.
 
-**Requerimientos:**
+#### Información de las tarjetas
 
-- Título de la página.
-- Sección del stack implementado: mínimo 3 tarjetas con imagen y descripción.
-- Mínimo 2 herramientas de IA utilizadas.
-- Timeline con mínimo 3 experiencias laborales.
+Cada tarjeta de proyecto muestra cinco atributos:
 
-`StackTecnologico` carga los tres archivos JSON mediante `fetch` dentro de `useEffect`. Una función `cargarDatos` comprueba la respuesta HTTP y la convierte a datos JavaScript. `Promise.all` reúne las tres peticiones; los resultados se almacenan con `useState` y se distribuyen mediante props. Durante la carga se muestra un aviso; si falla una petición se muestra un error general.
+1. Título.
+2. Descripción.
+3. Categoría.
+4. Año.
+5. Tecnologías.
+
+El panel lateral presenta estos cinco atributos y tres adicionales:
+
+6. Estado.
+7. Cliente.
+8. Duración.
+
+El panel lateral puede cerrarse mediante:
+
+- Botón de cierre.
+- Clic fuera del panel.
+- Tecla Escape.
+
+#### Componentes
+
+| Componente | Responsabilidad |
+|---|---|
+| Proyectos.jsx | Administra la información, filtros, paginación y selección. |
+| FiltrosProyectos.jsx | Permite establecer los criterios de búsqueda. |
+| TarjetaProyecto.jsx | Presenta los atributos principales de cada proyecto. |
+| Paginacion.jsx | Administra la navegación entre páginas. |
+| DetalleProyecto.jsx | Muestra la información completa del proyecto seleccionado. |
+
+#### Flujo de funcionamiento
 
 ```mermaid
 flowchart LR
-    A[useEffect] --> B[fetch de los tres JSON]
-    B --> C[Promise.all]
-    C --> D{Resultado}
-    D -->|Exito| E[Actualizar estados]
-    E --> F[Renderizar tarjetas y timeline]
-    D -->|Error| G[Mostrar mensaje de error]
+    A[proyectos.json] --> B[Cargar datos]
+    B --> C[Aplicar filtros]
+    C --> D[Paginar resultados]
+    D --> E[Mostrar tarjetas]
+    E --> F[Seleccionar proyecto]
+    F --> G[Mostrar detalle lateral]
 ```
 
-| Archivo | Propiedades de cada objeto |
-| --- | --- |
-| `tecnologias.json` | `id`, `nombre`, `categoria`, `descripcion`, `imagen` |
-| `herramientasIA.json` | `id`, `nombre`, `descripcion`, `enlace` |
-| `experiencias.json` | `id`, `empresa`, `cargo`, `periodo`, `descripcion` |
+Las funcionalidades de búsqueda, filtrado y paginación utilizan métodos de arreglos como `filter()`, `map()` y `slice()`.
 
-El contenido inicial incluye React, JavaScript y SQL, y las herramientas ChatGPT y GitHub Copilot. Las experiencias laborales son datos provisionales que deben sustituirse por información real antes de entregar.
+---
+
+### 3. Stack tecnológico y estudios
+
+**Ruta:** `/stack`
+
+La vista presenta los conocimientos tecnológicos, herramientas de inteligencia artificial, experiencias laborales y formación académica del perfil profesional.
+
+#### Tecnologías principales
+
+- React.
+- JavaScript.
+- SQL.
+
+Cada tecnología cuenta con una imagen representativa, categoría y descripción.
+
+#### Conocimientos complementarios
+
+- Java.
+- PHP.
+- C#.
+- HTML.
+- CSS.
+- Git.
+
+#### Herramientas de inteligencia artificial
+
+- ChatGPT.
+- Claude.
+- Gemini.
+
+#### Experiencia laboral
+
+La aplicación presenta tres experiencias laborales mediante una línea de tiempo:
+
+| Empresa | Cargo |
+|---|---|
+| Positivo S+ | Aprendiz de Desarrollo de Software. |
+| Postres María José | Vendedor. |
+| Payless ShoeSource | Auxiliar de Ventas Decembrina. |
+
+#### Formación académica
+
+- Tecnología en Sistemas de Información.
+- Técnico en Instalaciones Eléctricas Residenciales.
+
+#### Consumo de información
+
+La vista realiza cuatro solicitudes asíncronas:
+
+```text
+public/datos/tecnologias.json
+public/datos/herramientasIA.json
+public/datos/experiencias.json
+public/datos/estudios.json
+```
+
+Las solicitudes se ejecutan mediante `fetch()` dentro del hook `useEffect`.
+
+Se utiliza `Promise.all()` para administrar las peticiones de manera conjunta y actualizar los estados correspondientes cuando la información se encuentra disponible.
+
+También se implementa manejo de errores y estados de carga.
+
+#### Componentes
+
+| Componente | Responsabilidad |
+|---|---|
+| StackTecnologico.jsx | Carga y administra los datos de la vista. |
+| TarjetaTecnologia.jsx | Presenta las tecnologías mediante tarjetas reutilizables. |
+| HerramientasIA.jsx | Muestra las herramientas de inteligencia artificial utilizadas. |
+| Timeline.jsx | Presenta las experiencias laborales cronológicamente. |
+| Estudios.jsx | Muestra la información de formación académica. |
+
+---
 
 ### 4. Chat de conversación y formulario de contacto
 
-`Contacto.jsx` reúne dos componentes independientes en una sola vista.
+**Ruta:** `/contacto`
 
-**Requerimientos:**
+La vista permite interactuar con un asistente virtual conectado a Google Gemini y diligenciar un formulario de contacto.
 
-- Título de la página.
-- Conexión vía API con un modelo de inteligencia artificial.
-- Componente para enviar mensajes y recibir respuestas del modelo.
-- Almacenar el historial de la conversación.
-- Formulario de contacto con nombre, apellidos, correo, teléfono y área de texto para la descripción del proyecto.
-- Nombre y apellidos: solo letras, máximo 20 caracteres.
-- Correo: solo correos válidos.
-- Teléfono: solo números.
-- Todos los campos son obligatorios.
-- Botón para enviar la información y mensaje de confirmación.
+Está compuesta principalmente por:
+
+- ChatIA.jsx.
+- FormularioContacto.jsx.
+- ContextoChat.jsx.
+- servidor.mjs.
+
+#### Asistente virtual
+
+El asistente permite realizar consultas relacionadas con el portafolio y recibir respuestas generadas mediante inteligencia artificial.
+
+#### Funcionalidades del chat
+
+- Envío de mensajes.
+- Recepción de respuestas reales mediante Gemini API.
+- Visualización diferenciada de mensajes del usuario y asistente.
+- Historial de conversación.
+- Conservación del historial al cambiar de vista.
+- Persistencia temporal mediante sessionStorage.
+- Indicador de generación de respuesta.
+- Manejo de errores de conexión.
+- Validación de mensajes vacíos.
+- Botón para limpiar la conversación.
+- Desplazamiento automático al recibir mensajes.
+- Optimización de tokens.
 
 #### Formulario de contacto
 
-`FormularioContacto` administra los campos mediante un objeto de estado, captura los cambios con `onChange` y valida los datos al ejecutar `onSubmit`. Se utilizan expresiones regulares, `trim()` y mensajes de error por campo.
+El formulario solicita la siguiente información:
 
-| Campo | Regla |
-| --- | --- |
-| Nombre | Obligatorio, letras (incluidas tildes y ñ) y espacios, máximo 20 caracteres. |
-| Apellidos | Misma regla que nombre. |
-| Correo | Obligatorio, formato básico de correo válido. |
-| Teléfono | Obligatorio, únicamente dígitos. |
-| Descripción | Obligatoria, no admite solo espacios. |
+- Nombre.
+- Apellidos.
+- Correo electrónico.
+- Teléfono.
+- Descripción del proyecto.
 
-Si todos los datos son válidos, se muestra una confirmación local y se limpian los campos. No se envían correos ni se persisten los datos. Actualmente los caracteres inválidos se rechazan al validar el envío, no necesariamente al escribir; debe verificarse si el docente exige impedir su ingreso desde el teclado.
+#### Validaciones
 
-#### Chat de conversación
+| Campo | Condición |
+|---|---|
+| Nombre | Obligatorio, letras y espacios, máximo 20 caracteres. |
+| Apellidos | Obligatorio, letras y espacios, máximo 20 caracteres. |
+| Correo electrónico | Obligatorio y con formato válido. |
+| Teléfono | Obligatorio y compuesto únicamente por números. |
+| Descripción | Obligatoria y no permite únicamente espacios. |
 
-`ChatIA` mantiene un arreglo de mensajes en `useState`. Cada mensaje contiene `id`, `rol` y `contenido`. El componente muestra un saludo inicial, permite escribir y agregar mensajes del usuario, rechaza mensajes vacíos y permite limpiar la conversación. La interfaz distingue visualmente los roles.
+Las validaciones se realizan mediante expresiones regulares, manejo de eventos y estados de React.
 
-El historial actual permanece mientras el componente está montado; se pierde al salir de la vista o recargar. No hay respuestas generadas por un modelo todavía. La conexión real y la gestión compartida del historial quedan pendientes de la explicación del docente.
+Los caracteres incorrectos se rechazan durante la validación del envío.
+
+Cuando todos los campos cumplen las condiciones, se presenta un mensaje de confirmación y se restablece el formulario.
+
+La confirmación es local. El proyecto no realiza envíos de correo electrónico ni almacena los contactos en una base de datos.
+
+---
 
 ### 5. Propuesta de valor
 
-Módulo a cargo de Samuel. El diseño previsto incluye una sección principal con carrusel, una segunda sección de contenido profesional y el footer compartido. El contenido y funcionamiento definitivo se documentarán tras revisar su implementación.
+**Ruta:** `/propuesta`
 
-**Requerimientos:**
+Esta vista presenta elementos que permiten conocer las características personales y profesionales que aportan valor al perfil.
 
-- Título de la página.
-- Contenido abierto a la creatividad, enfocado en lo que aporta valor a la profesión.
-- Sección principal con carrusel de información.
-- Sección secundaria abierta.
-- Footer.
+#### Funcionalidades
+
+- Carrusel con cuatro razones.
+- Cambio automático de diapositivas cada cinco segundos.
+- Navegación mediante controles.
+- Indicadores de posición.
+- Pausa automática al colocar el cursor sobre el carrusel.
+- Sección personal denominada "Fuera de la pantalla".
+- Footer con llamada a la acción "¿Trabajamos juntos?".
+
+#### Componentes
+
+| Componente | Responsabilidad |
+|---|---|
+| PropuestaValor.jsx | Organiza las secciones de la propuesta de valor. |
+| Carrusel.jsx | Administra las diapositivas, temporizador y navegación. |
+| TarjetaPersonal.jsx | Presenta información sobre intereses personales. |
+| Footer.jsx | Facilita el acceso a la sección de contacto. |
+
+La información del carrusel se obtiene desde:
+
+```text
+public/datos/razones.json
+```
+
+El avance automático se administra mediante `useState`, `useEffect` y temporizadores de JavaScript.
+
+La limpieza del temporizador evita que continúe ejecutándose cuando el componente deja de estar activo.
+
+---
 
 ## Diseño y navegación
 
-La identidad visual aprobada es **neobrutalista**, con colores planos, contraste alto, bordes negros gruesos de 3 px y sombras duras sin difuminado.
+### Identidad visual
 
-| Color | Código | Uso previsto |
-| --- | --- | --- |
-| Crema | `#FFF8E7` | Fondo principal. |
-| Amarillo | `#FFD23F` | Navegación activa y elementos destacados. |
-| Rosa | `#FF6B9D` | Botones principales y tarjetas. |
-| Celeste | `#4CC9F0` | Tarjetas y encabezado del chat. |
-| Azul | `#2563EB` | Footer y enlaces destacados. |
-| Negro | `#111` | Bordes, sombras y texto. |
+La aplicación utiliza una línea de diseño neobrutalista, caracterizada por:
 
-Tipografías aprobadas: **Archivo Black** para títulos, **Inter** para texto y **Space Mono** para etiquetas. La distribución utiliza CSS Grid, Flexbox y media queries de 768 px.
+- Colores planos y contrastantes.
+- Bordes negros gruesos.
+- Sombras sólidas.
+- Tarjetas visualmente diferenciadas.
+- Tipografía de alto impacto.
+- Botones destacados.
+- Distribuciones mediante Flexbox y CSS Grid.
 
-La maquetación de las cinco vistas está en [docs/maquetacion.md](docs/maquetacion.md), disponible en la rama [main](https://github.com/Guillermo18-cpu/Proyecto-final-react/blob/main/docs/maquetacion.md) según la revisión del equipo.
+### Paleta de colores
 
-La adaptación inicial del CSS ya incorpora bordes, sombras y colores neobrutalistas. Queda pendiente igualar los códigos de color y las fuentes a la especificación aprobada, ajustar los componentes JSX y verificar la fidelidad de las cinco vistas.
+| Color | Código hexadecimal |
+|---|---|
+| Crema | #FFF7E6 |
+| Amarillo | #FFD43B |
+| Rosa | #FF659B |
+| Celeste | #48C4E5 |
+| Azul | #2563EB |
+| Negro | #111111 |
+| Verde | #B5F5CE |
 
-| Opción del navbar | Estado de navegación |
-| --- | --- |
-| Inicio | `inicio` |
-| Proyectos | `proyectos` |
-| Stack tecnológico | `stack` |
-| Propuesta de valor | `propuesta` |
-| Contacto | `contacto` |
+Los valores corresponden a los estilos implementados en el proyecto.
 
-El estado `vistaActual` permite cambiar el contenido principal sin recargar el documento. No se utiliza React Router en el avance descrito. Los botones del banner emplean la misma función de navegación.
+### Tipografías
+
+- Archivo Black: títulos y elementos destacados.
+- Inter: textos generales.
+- Space Mono: etiquetas y elementos complementarios.
+
+### Diseño adaptable
+
+La aplicación incorpora media queries y distribuciones flexibles para adaptar su contenido a diferentes tamaños de pantalla.
+
+La maquetación inicial de las cinco vistas se encuentra disponible en:
+
+[Consultar maquetación del proyecto](docs/maquetacion.md)
+
+### Navegación mediante React Router
+
+La aplicación utiliza React Router para administrar las rutas sin realizar una recarga completa del documento.
+
+| Ruta | Vista |
+|---|---|
+| / | Presentación y biografía. |
+| /proyectos | Listado de proyectos. |
+| /stack | Stack tecnológico y estudios. |
+| /propuesta | Propuesta de valor. |
+| /contacto | Chat y formulario de contacto. |
+| * | Página de error 404. |
+
+Se utilizan elementos como:
+
+- BrowserRouter.
+- Routes.
+- Route.
+- Link.
+- NavLink.
+
+La navegación activa se identifica mediante `NavLink`.
+
+La página 404 permite controlar el acceso a rutas inexistentes y ofrece opciones para regresar a las vistas disponibles.
+
+---
 
 ## Inteligencia artificial
 
-### Integración prevista
+### Integración con Gemini API
 
-La selección del proveedor, modelo, configuración y mecanismo de conexión se realizará según la explicación del docente. El flujo previsto es:
+El proyecto implementa una conexión real con Google Gemini mediante un servidor desarrollado con Node.js.
+
+La arquitectura separa el frontend de la lógica de conexión con la API, evitando exponer la clave privada dentro del navegador.
+
+### Flujo de comunicación
 
 ```mermaid
 sequenceDiagram
-    actor U as Usuario
-    participant C as Chat React
-    participant I as Integracion segura prevista
-    participant M as Modelo IA
-    U->>C: Escribir mensaje
-    C->>I: Mensaje y contexto limitado
-    I->>M: Solicitud al modelo
-    M-->>I: Respuesta
-    I-->>C: Respuesta o error
-    C-->>U: Actualizar conversacion
+    participant U as Usuario
+    participant R as React
+    participant C as ContextoChat
+    participant S as Servidor Node.js
+    participant G as Google Gemini
+
+    U->>R: Escribe una pregunta
+    R->>C: Actualiza historial y estado
+    R->>S: POST /api/chat
+    S->>G: Solicitud con prompt e historial
+    G-->>S: Respuesta generada
+    S-->>R: Respuesta JSON
+    R->>C: Actualiza la conversacion
+    C-->>U: Visualiza la respuesta
 ```
 
-Este diagrama representa el diseño objetivo, no una conexión ya operativa.
+### Servidor backend
+
+El archivo `server/servidor.mjs` administra:
+
+- Recepción de solicitudes HTTP.
+- Validación de los mensajes.
+- Lectura de las variables de entorno.
+- Configuración del prompt.
+- Preparación del historial.
+- Comunicación con Gemini API.
+- Procesamiento de las respuestas.
+- Manejo de errores.
+- Registro de consumo de tokens.
+
+El servidor utiliza el módulo nativo `node:http`, por lo que no requiere instalar Express.
+
+### Endpoint
+
+```http
+POST /api/chat
+```
+
+Ejemplo de estructura de solicitud:
+
+```json
+{
+  "mensajes": [
+    {
+      "rol": "usuario",
+      "contenido": "¿Qué tecnologías maneja Juan Guillermo?"
+    }
+  ]
+}
+```
+
+Ejemplo de estructura de respuesta:
+
+```json
+{
+  "respuesta": "Texto generado por el asistente virtual."
+}
+```
+
+Cuando ocurre un error, el servidor devuelve una estructura JSON con la propiedad `error`.
+
+### Gestión de estado mediante useContext
+
+El archivo `src/context/ContextoChat.jsx` permite compartir los estados relacionados con la conversación.
+
+Se utilizan los siguientes conceptos:
+
+- createContext.
+- Provider.
+- useContext.
+- useState.
+
+El contexto administra:
+
+| Estado | Función |
+|---|---|
+| mensajes | Almacena el historial de conversación. |
+| cargando | Indica si se está generando una respuesta. |
+| error | Almacena los errores de comunicación. |
+
+El proveedor permanece disponible durante la navegación entre las diferentes rutas.
+
+Esto evita perder el historial cuando el usuario cambia de vista.
+
+### Persistencia mediante sessionStorage
+
+El historial de conversación se almacena temporalmente en el navegador mediante `sessionStorage`.
+
+La información se serializa utilizando `JSON.stringify()` y se recupera mediante `JSON.parse()`.
+
+Esto permite conservar los mensajes al recargar la misma pestaña del navegador.
+
+La persistencia corresponde únicamente a la sesión y no requiere una base de datos externa.
 
 ### Prompt engineering
 
-Propuesta inicial de instrucciones RTCF, pendiente de ajuste al modelo seleccionado:
+La configuración del asistente utiliza un prompt definido en el backend y enviado al modelo mediante `systemInstruction`.
 
-```text
-Rol: asistente virtual del portafolio profesional.
-Contexto: utiliza únicamente los datos verificados del perfil y sus proyectos.
-Tarea: responde preguntas sobre habilidades, experiencia, proyectos y contacto.
-Restricciones: no inventes información; no solicites datos sensibles;
-si no conoces una respuesta, indícalo y orienta al formulario de contacto.
-Formato: respuesta breve, clara y en español.
+El propósito del prompt es:
+
+- Definir el rol del asistente virtual.
+- Contextualizar las secciones del portafolio.
+- Orientar las respuestas hacia el perfil profesional.
+- Establecer un lenguaje amable y profesional.
+- Limitar respuestas innecesariamente extensas.
+- Evitar la generación de información no confirmada.
+- Orientar al usuario hacia el formulario de contacto cuando no se dispone de una respuesta.
+
+El prompt debe mantenerse actualizado conforme a la información publicada en el portafolio.
+
+### Optimización de tokens
+
+Para reducir el consumo de recursos y mejorar la eficiencia de las solicitudes, se implementan las siguientes medidas:
+
+| Estrategia | Implementación |
+|---|---|
+| Historial limitado | Se envían únicamente hasta los últimos seis mensajes. |
+| Longitud de entrada | El campo de chat admite máximo 500 caracteres. |
+| Validación del backend | Cada mensaje enviado al modelo se limita a 1500 caracteres. |
+| Tokens de salida | Máximo 512 tokens por generación. |
+| Temperatura | 0.5. |
+| Nivel de razonamiento | thinkingLevel: minimal. |
+| Tiempo máximo de solicitud | 30 segundos. |
+| Registro de tokens | usageMetadata. |
+
+La configuración del nivel de razonamiento corresponde a un modelo compatible de Gemini. Si se modifica el modelo, debe revisarse la compatibilidad de sus parámetros.
+
+El historial completo permanece disponible en la interfaz, aunque solamente se envía una parte al modelo.
+
+### Manejo de errores y promesas
+
+El frontend administra las solicitudes mediante:
+
+```javascript
+.then()
+.catch()
+.finally()
 ```
 
-### Optimización de tokens y seguridad
+El backend utiliza operaciones asíncronas y estructuras `try...catch`.
 
-- Enviar únicamente contexto relevante y limitar la longitud de entrada y salida.
-- Limitar o resumir el historial enviado al modelo sin eliminar necesariamente el historial visible.
-- Evitar solicitudes vacías y gestionar carga, errores y respuestas del proveedor.
-- No incluir claves privadas en el código del navegador, archivos públicos ni commits. Las variables `VITE_*` se exponen al cliente y no son adecuadas para secretos.
-- Definir una integración segura según las instrucciones del docente y documentar las variables necesarias sin publicar sus valores.
+Se contemplan errores relacionados con:
 
-`useContext` está previsto para gestionar estado compartido si corresponde al diseño explicado en clase. Todavía no se encuentra implementado en el avance descrito.
+- Solicitudes inválidas.
+- Mensajes vacíos.
+- Problemas de conexión.
+- Tiempo de espera agotado.
+- Límites de solicitudes de Gemini.
+- Respuestas inválidas del proveedor.
+- Fallos de procesamiento.
 
-## Pruebas
+### Seguridad
 
-La siguiente matriz define comprobaciones manuales de aceptación. No constituye un reporte de pruebas automatizadas ni una certificación de ejecución completa.
+La clave de Gemini se administra mediante variables de entorno.
 
-| Caso | Resultado esperado | Estado |
-| --- | --- | --- |
-| Navegar desde Inicio a Stack | Se muestra la vista seleccionada | Observado en captura |
-| Cargar tecnologías | Tres tarjetas con imágenes y descripción | Observado en captura |
-| CTA y enlaces sociales | Navegación y perfiles correctos | Verificar enlaces finales |
-| Cargar herramientas y timeline | Dos herramientas y tres experiencias | Verificar y personalizar |
-| JSON inexistente o inválido | Mensaje de error sin bloquear toda la aplicación | Por probar |
-| Formulario vacío | Errores de campos obligatorios | Por probar |
-| Nombre con números o teléfono con letras | Rechazo del envío | Por probar |
-| Correo incorrecto | Mensaje de validación | Por probar |
-| Formulario válido | Confirmación local y limpieza | Por probar |
-| Chat con mensaje vacío | No se agrega al historial | Por probar |
-| Chat con varios mensajes | Se conservan mientras la vista está montada | Por probar |
-| Limpiar chat | Regresa al saludo inicial | Por probar |
-| Pantalla móvil | Distribución en una columna sin desbordamiento | Por probar |
-| Proyectos: filtros, paginación y detalle | Cumple condiciones del módulo | Pendiente de integración |
-| Propuesta de valor | Carrusel, segunda sección y footer | Pendiente de integración |
-| API de IA | Respuesta real, historial y manejo de errores | Pendiente de implementación |
-| Compilación y lint | Comandos terminan sin errores | Por ejecutar en versión integrada |
+```env
+GEMINI_API_KEY
+GEMINI_MODELO
+```
+
+El frontend no tiene acceso directo a la clave.
+
+La comunicación se realiza mediante el servidor backend y el proxy configurado en Vite.
+
+El archivo `.env.local` se encuentra excluido mediante `.gitignore`, evitando publicar accidentalmente las credenciales en el repositorio.
+
+No se utiliza el prefijo `VITE_` para almacenar secretos.
+
+Los mensajes enviados al asistente son procesados por un servicio externo, por lo que no deben incluir información sensible.
+
+### Ejecución conjunta del frontend y backend
+
+El archivo `server/iniciar.mjs` permite iniciar los dos procesos mediante las herramientas nativas de Node.js.
+
+Se utiliza `spawn` para ejecutar:
+
+- El servidor backend.
+- El servidor de desarrollo Vite.
+
+De esta manera, toda la aplicación se ejecuta mediante un único comando:
+
+```bash
+npm run dev
+```
+
+---
+
+## Pruebas funcionales
+
+La siguiente matriz establece los casos de comprobación manual de la aplicación.
+
+| Caso de prueba | Resultado esperado |
+|---|---|
+| Ejecutar npm run dev | Iniciar frontend y backend conjuntamente. |
+| Ejecutar sin .env.local | Visualizar el frontend sin respuestas del asistente. |
+| Navegar entre vistas | Mostrar correctamente la ruta seleccionada. |
+| Acceder a una ruta inexistente | Mostrar la página 404. |
+| Botón Ver proyectos | Navegar a la vista de proyectos. |
+| Botón de contacto | Navegar a la vista de contacto. |
+| Redes sociales | Abrir los perfiles profesionales configurados. |
+| Cargar proyectos | Mostrar los 20 registros disponibles. |
+| Paginación | Mostrar máximo 10 proyectos por página. |
+| Filtrar por categoría | Mostrar los resultados correspondientes. |
+| Buscar por título | Mostrar los proyectos coincidentes. |
+| Limpiar filtros | Restablecer los resultados iniciales. |
+| Abrir detalle | Mostrar los ocho atributos del proyecto. |
+| Cerrar panel lateral | Cerrar mediante botón, clic externo o Escape. |
+| Cargar stack tecnológico | Mostrar tecnologías, herramientas, experiencias y estudios. |
+| Formulario vacío | Mostrar errores de campos obligatorios. |
+| Nombre con números | Rechazar la información ingresada. |
+| Correo incorrecto | Mostrar error de validación. |
+| Teléfono con letras | Rechazar la información ingresada. |
+| Formulario válido | Mostrar confirmación y limpiar los campos. |
+| Enviar mensaje vacío | Impedir el envío. |
+| Consultar Gemini | Recibir una respuesta real cuando la API esté disponible. |
+| Cambiar de vista | Conservar el historial del chat. |
+| Recargar la pestaña | Recuperar el historial desde sessionStorage. |
+| Limpiar conversación | Restablecer el saludo inicial. |
+| Error de conexión IA | Mostrar un mensaje de error. |
+| Carrusel automático | Cambiar de diapositiva cada cinco segundos. |
+| Cursor sobre carrusel | Pausar el avance automático. |
+| Pantallas pequeñas | Adaptar la distribución del contenido. |
+| Compilación | Generar la versión de producción del frontend. |
+
+La matriz representa los resultados esperados de las pruebas manuales, no un reporte de pruebas automatizadas.
+
+---
+
+## Conceptos académicos aplicados
+
+### JavaScript
+
+- Funciones flecha.
+- Arreglos y objetos.
+- Métodos map, filter y slice.
+- Desestructuración.
+- Manejo de eventos.
+- Expresiones regulares.
+- Promesas.
+- Procesos asíncronos.
+- Manejo de errores.
+
+### React
+
+- Componentes funcionales.
+- Componentes reutilizables.
+- Props.
+- Renderizado condicional.
+- Renderizado de listas.
+- Formularios controlados.
+- Ciclo de vida de componentes.
+- Hook useState.
+- Hook useEffect.
+- Hook useContext.
+- Gestión de estado compartido.
+- Navegación mediante React Router.
+
+### Inteligencia artificial
+
+- Integración de modelos mediante API.
+- Prompt engineering.
+- Contextualización de respuestas.
+- Optimización de tokens.
+- Gestión del historial.
+- Protección de credenciales.
+- Comunicación entre frontend y backend.
+
+---
 
 ## Organización del desarrollo
 
-| Integrante | Responsabilidad acordada |
-| --- | --- |
-| Juan Guillermo Sánchez | Presentación y biografía, stack tecnológico y estudios, chat y formulario de contacto, README. |
-| Samuel Beltrán Dávila | Listado de proyectos, filtros, paginación, detalle y propuesta de valor. |
-| Ambos | Integración, revisión, pruebas, diapositivas y sustentación. |
+El proyecto fue desarrollado mediante una metodología colaborativa utilizando Git y GitHub.
 
-Ramas de trabajo: `guillermo` y `samuel`. La integración en `main` debe coordinarse entre los integrantes para evitar sobrescribir cambios.
+### Distribución de responsabilidades
 
-Flujo recomendado: revisar requisitos → definir componentes y datos → implementar por módulos → verificar → documentar cambios → integrar. Este README consolida el diseño y el avance existente; no pretende acreditar que todas las decisiones se documentaron antes de programar.
+| Integrante | Responsabilidades |
+|---|---|
+| Juan Guillermo Sánchez — Estudiante 1 | Presentación y biografía, stack tecnológico y estudios, chat con inteligencia artificial, formulario de contacto y documentación README. |
+| Samuel Beltrán Dávila — Estudiante 2 | Vista de proyectos, filtros, paginación, detalle de proyectos y propuesta de valor. |
+| Ambos integrantes | Maquetación, integración, revisión, pruebas y sustentación del proyecto. |
 
-## Estado y próximos pasos
+### Ramas de trabajo
 
-- [x] Estructura base React + Vite.
-- [x] Implementación inicial de presentación y biografía.
-- [x] Implementación inicial de stack tecnológico y estudios.
-- [x] Formulario con validaciones y confirmación local.
-- [x] Interfaz de chat e historial temporal.
-- [x] Publicar las tres vistas de Juan y los JSON en `main`.
-- [ ] Ajustar colores, tipografías y estructura JSX a la maquetación aprobada.
-- [ ] Personalizar experiencias y comprobar enlaces sociales.
-- [ ] Revisar e integrar proyectos y propuesta de valor de Samuel.
-- [ ] Implementar conexión real con IA y `useContext` según clase.
-- [ ] Completar pruebas, corregir errores y actualizar documentación de ejecución de IA.
-- [ ] Preparar diapositivas y demo de sustentación.
+| Rama | Propósito |
+|---|---|
+| main | Versión principal e integrada del proyecto. |
+| guillermo | Desarrollo de las funcionalidades asignadas al estudiante 1. |
+| samuel | Desarrollo de las funcionalidades asignadas al estudiante 2. |
+
+La integración de funcionalidades se realiza mediante commits y pull requests, permitiendo conservar el historial de desarrollo y facilitar la revisión de cambios.
+
+### Estado final del proyecto
+
+- [x] Estructura base de React y Vite.
+- [x] Vista de presentación y biografía.
+- [x] Vista de proyectos.
+- [x] Filtros y paginación.
+- [x] Panel lateral de detalle.
+- [x] Stack tecnológico y estudios.
+- [x] Línea de tiempo de experiencias laborales.
+- [x] Formulario de contacto y validaciones.
+- [x] Conexión con Google Gemini.
+- [x] Gestión de estado mediante useContext.
+- [x] Persistencia temporal mediante sessionStorage.
+- [x] Optimización de tokens.
+- [x] Vista de propuesta de valor.
+- [x] Carrusel automático.
+- [x] Navegación mediante React Router.
+- [x] Página de error 404.
+- [x] Identidad visual neobrutalista.
+- [x] Ejecución conjunta del frontend y backend.
+- [x] Documentación técnica del proyecto.
+
+---
+
+## Alcance y limitaciones
+
+El proyecto corresponde a una aplicación académica funcional desarrollada con React, Vite y Node.js.
+
+La implementación contempla las cinco vistas solicitadas y una conexión real con un modelo de inteligencia artificial.
+
+Actualmente no incluye:
+
+- Sistema de autenticación.
+- Administración de usuarios.
+- Base de datos remota.
+- Envío de correos electrónicos desde el formulario.
+- Almacenamiento permanente de conversaciones.
+
+El funcionamiento del asistente depende de la disponibilidad del servicio de Gemini, una API Key válida y las cuotas asignadas al modelo seleccionado.
+
+Para publicar la aplicación en un entorno de producción, sería necesario alojar el backend, configurar las rutas de la aplicación y establecer mecanismos adicionales de seguridad.
+
+---
+
+## Conclusiones
+
+El desarrollo del portafolio permitió aplicar de manera práctica los conceptos estudiados durante la asignatura de Desarrollo de Apps asistido con Inteligencia Artificial.
+
+La implementación de componentes reutilizables, gestión de estados, consumo asíncrono de información, navegación mediante rutas y validación de formularios permitió construir una aplicación organizada y funcional.
+
+Asimismo, la integración con Google Gemini permitió comprender el proceso de comunicación entre una aplicación web y un modelo de inteligencia artificial, considerando aspectos como la ingeniería de prompts, optimización de tokens, manejo de errores y protección de credenciales.
+
+El uso de Git y GitHub facilitó el desarrollo colaborativo, la distribución de responsabilidades y la integración de las funcionalidades implementadas por ambos estudiantes.
+
+Como resultado, se obtuvo un portafolio personal interactivo que integra los conocimientos de JavaScript, React e inteligencia artificial abordados durante el proceso académico.
+
+---
 
 ## Referencias
 
-- Enunciado oficial: *Proyecto Final — Desarrollo de Apps asistido con IA*, grupo 711, secciones 2, 4, 5 y 6.
-- [Documentación de React](https://react.dev/)
-- [Documentación de Vite](https://vite.dev/)
-- [MDN Web Docs](https://developer.mozilla.org/es/)
+- Enunciado del Proyecto Final — Desarrollo de Apps asistido con IA, grupo 711.
+- [Maquetación del proyecto](docs/maquetacion.md).
+- [Documentación oficial de React](https://react.dev/).
+- [Documentación de React Router](https://reactrouter.com/).
+- [Documentación de Vite](https://vite.dev/).
+- [Documentación de Node.js](https://nodejs.org/docs/latest/api/).
+- [Documentación de Google Gemini API](https://ai.google.dev/gemini-api/docs).
+- [Google AI Studio](https://aistudio.google.com/).
+- [MDN Web Docs](https://developer.mozilla.org/es/).
+- [GitHub](https://github.com/).
 
-El desarrollo se apoya en herramientas de IA para orientación, explicación y revisión de código. Los integrantes son responsables de comprender, comprobar y sustentar la implementación entregada.
+---
+
+## Autores
+
+**Juan Guillermo Sánchez**  
+Estudiante de Tecnología en Sistemas de Información.
+
+**Samuel Beltrán Dávila**  
+Estudiante de Tecnología en Sistemas de Información.
+
+**Institución Universitaria Antonio José Camacho**
+
+Desarrollo de Apps asistido con IA — Grupo 711.
+
+**Proyecto final académico — 2026.**

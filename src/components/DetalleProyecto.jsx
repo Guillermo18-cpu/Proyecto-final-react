@@ -1,5 +1,26 @@
+import { useEffect } from 'react'
+
 // Sidebar "Ver detalle": muestra los 8 atributos del proyecto seleccionado.
 const DetalleProyecto = ({ proyecto, cerrar }) => {
+  // Mientras el panel está abierto, la tecla Escape también lo cierra.
+  // El efecto va antes del "return null" porque los hooks no pueden ir después.
+  useEffect(() => {
+    if (!proyecto) {
+      return
+    }
+
+    const cerrarConEscape = (evento) => {
+      if (evento.key === 'Escape') {
+        cerrar()
+      }
+    }
+
+    window.addEventListener('keydown', cerrarConEscape)
+
+    // Limpieza: se quita el evento al cerrar el panel
+    return () => window.removeEventListener('keydown', cerrarConEscape)
+  }, [proyecto, cerrar])
+
   // Renderizado condicional: sin proyecto seleccionado no se muestra nada
   if (!proyecto) {
     return null
@@ -13,7 +34,7 @@ const DetalleProyecto = ({ proyecto, cerrar }) => {
     tecnologias,
     estado,
     cliente,
-    repositorio
+    duracion
   } = proyecto
 
   // Atributos que se muestran en filas (título y descripción van arriba)
@@ -22,7 +43,8 @@ const DetalleProyecto = ({ proyecto, cerrar }) => {
     { nombre: 'Año', valor: anio },
     { nombre: 'Tecnologías', valor: tecnologias.join(' · ') },
     { nombre: 'Estado', valor: estado },
-    { nombre: 'Cliente', valor: cliente }
+    { nombre: 'Cliente', valor: cliente },
+    { nombre: 'Duración', valor: duracion }
   ]
 
   return (
@@ -52,15 +74,6 @@ const DetalleProyecto = ({ proyecto, cerrar }) => {
               <dd>{atributo.valor}</dd>
             </div>
           ))}
-
-          <div className="detalle-fila">
-            <dt>Repositorio</dt>
-            <dd>
-              <a href={repositorio} target="_blank" rel="noopener noreferrer">
-                Ver en GitHub ↗
-              </a>
-            </dd>
-          </div>
         </dl>
       </aside>
     </>

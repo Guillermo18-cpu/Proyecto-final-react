@@ -10,12 +10,25 @@ import PropuestaValor from './views/PropuestaValor'
 import Contacto from './views/Contacto'
 import NoEncontrado from './views/NoEncontrado'
 
+// Nombre de cada página para el título de la pestaña del navegador
+const titulosPagina = {
+  '/': 'Inicio',
+  '/proyectos': 'Proyectos',
+  '/stack': 'Stack tecnológico',
+  '/propuesta': 'Propuesta de valor',
+  '/contacto': 'Contacto'
+}
+
 const App = () => {
   const { pathname } = useLocation()
 
   // Cada vez que cambia la ruta, la página vuelve al inicio
+  // y el título de la pestaña dice en qué página estás
   useEffect(() => {
     window.scrollTo(0, 0)
+
+    const pagina = titulosPagina[pathname] || 'Página no encontrada'
+    document.title = `${pagina} | Juan Guillermo Sanchez`
   }, [pathname])
 
   return (
